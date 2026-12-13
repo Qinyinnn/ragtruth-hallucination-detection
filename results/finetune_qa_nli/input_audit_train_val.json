@@ -60,69 +60,7 @@
         "max": 512,
         "min": 113
       },
-      "encoding_fingerprint_sha256": "fb4afdd58f1c4b5f49a13290baea093d0c7d4ed367bca0edf4e7fc6161854c56",
-      "examples": [
-        {
-          "response_id": "11892",
-          "sentence_idx": 0,
-          "hypothesis": "Foods rich in potassium include bananas, apricots, prunes, dates, cantaloupe, watermelon, strawberries, salmon, beans, turkey, peas, greens, spinach and tomatoes.",
-          "tokens_before": 520,
-          "tokens_after": 494,
-          "dropped": [
-            "So do dark leafy vegetables.",
-            "Food.",
-            "Green leafy vegetables, such as spinach, legumes, nuts, seeds, and whole grains, are good sources [ 1, 3 ]."
-          ]
-        },
-        {
-          "response_id": "11892",
-          "sentence_idx": 1,
-          "hypothesis": "Foods rich in calcium include milk, cheese, yogurt, dark leafy vegetables such as kale, turnip greens, broccoli, brussel sprouts, cabbage and canned fish like salmon, sardines and mackerel.",
-          "tokens_before": 523,
-          "tokens_after": 501,
-          "dropped": [
-            "Food.",
-            "Magnesium is also added to some breakfast cereals and other fortified foods.",
-            "Magnesium is widely distributed in plant and animal foods and in beverages."
-          ]
-        },
-        {
-          "response_id": "11893",
-          "sentence_idx": 0,
-          "hypothesis": "Foods that are rich in potassium, magnesium, and calcium include bananas, apricots, prunes, dates, cantaloupe, watermelon, strawberries, salmon, beans, turkey, fish, peas, greens, spinach, tomatoes, m",
-          "tokens_before": 580,
-          "tokens_after": 509,
-          "dropped": [
-            "Food.",
-            "So do dark leafy vegetables.",
-            "Magnesium is also added to some breakfast cereals and other fortified foods.",
-            "Magnesium is widely distributed in plant and animal foods and in beverages.",
-            "Foods Containing Potassium.",
-            "Selected food sources of magnesium are listed in Table 2.n general, foods containing dietary fiber provide magnesium.",
-            "If you are consuming three of these items a day, you are probably getting enough potassium.o do dark leafy vegetables."
-          ]
-        },
-        {
-          "response_id": "11894",
-          "sentence_idx": 1,
-          "hypothesis": "These include fruits such as bananas, apricots, prunes, dates, cantaloupe, watermelon, and strawberries, which are all good sources of potassium.",
-          "tokens_before": 515,
-          "tokens_after": 512,
-          "dropped": [
-            "So do dark leafy vegetables."
-          ]
-        },
-        {
-          "response_id": "11894",
-          "sentence_idx": 2,
-          "hypothesis": "Dark leafy vegetables such as kale, turnip greens, broccoli, Brussels sprouts, and cabbage are also rich sources of both potassium and calcium.",
-          "tokens_before": 513,
-          "tokens_after": 497,
-          "dropped": [
-            "Canned fish (with bones), such as salmon, sardines and mackerel are also good choices."
-          ]
-        }
-      ]
+      "encoding_fingerprint_sha256": "fb4afdd58f1c4b5f49a13290baea093d0c7d4ed367bca0edf4e7fc6161854c56"
     },
     "val": {
       "responses": 774,
@@ -179,59 +117,7 @@
         "max": 512,
         "min": 152
       },
-      "encoding_fingerprint_sha256": "d0e643fcc2e74307633a9b69165f11ab861c6c53f2a4c5e3c46e471348ed2f97",
-      "examples": [
-        {
-          "response_id": "13188",
-          "sentence_idx": 7,
-          "hypothesis": "Make sure to remove the roast from the oven when the instant-read meat thermometer registers between 145 and 150 degrees in the thickest portion of the meat.",
-          "tokens_before": 513,
-          "tokens_after": 490,
-          "dropped": [
-            "In a saucepan over medium-high heat, bring the apple juice to a boil and reduce it by half, about 10 minutes."
-          ]
-        },
-        {
-          "response_id": "13189",
-          "sentence_idx": 0,
-          "hypothesis": "To cook a pork sirloin roast in the oven, preheat the oven to 350 degrees F. Brown the roast on all sides in a skillet with oil and place it in a baking dish.",
-          "tokens_before": 520,
-          "tokens_after": 497,
-          "dropped": [
-            "In a saucepan over medium-high heat, bring the apple juice to a boil and reduce it by half, about 10 minutes."
-          ]
-        },
-        {
-          "response_id": "13189",
-          "sentence_idx": 2,
-          "hypothesis": "Use an instant-read meat thermometer to check the thickest portion of the meat, and remove it from the oven when it reaches between 145 and 150 degrees.",
-          "tokens_before": 514,
-          "tokens_after": 491,
-          "dropped": [
-            "In a saucepan over medium-high heat, bring the apple juice to a boil and reduce it by half, about 10 minutes."
-          ]
-        },
-        {
-          "response_id": "13189",
-          "sentence_idx": 3,
-          "hypothesis": "You can enhance the flavor by rubbing the meat with herbs and spices before browning, and basting it with stock or wine every 15 minutes while in the oven.",
-          "tokens_before": 514,
-          "tokens_after": 499,
-          "dropped": [
-            "Heat the tablespoon of oil in the skillet until it just begins to smoke."
-          ]
-        },
-        {
-          "response_id": "13191",
-          "sentence_idx": 4,
-          "hypothesis": "Season the pork with salt and pepper, and then place it in a roasting pan fitted with a rack or onto a baking sheet, fat side up. (Passage 2)",
-          "tokens_before": 518,
-          "tokens_after": 495,
-          "dropped": [
-            "In a saucepan over medium-high heat, bring the apple juice to a boil and reduce it by half, about 10 minutes."
-          ]
-        }
-      ]
+      "encoding_fingerprint_sha256": "d0e643fcc2e74307633a9b69165f11ab861c6c53f2a4c5e3c46e471348ed2f97"
     }
   }
 }
