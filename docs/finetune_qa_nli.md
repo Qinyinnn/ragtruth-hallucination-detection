@@ -1,6 +1,6 @@
 # QA-only Sentence-level Fine-tuning of NLI-DeBERTa
 
-Status: full fine-tuning completed on a Google Colab L4; validation evaluation completed. The held-out test split remains unused.
+Status: QA-only fine-tuning (seed 42), full validation evaluation, and the final held-out test evaluation are complete. The test split was used once after model selection and thresholds were frozen on validation; it must not be used for further tuning.
 
 ## 1. Task setup
 
@@ -138,6 +138,19 @@ No NaN losses. On 100 validation responses: macro F1 0.395, mean AP 0.330. These
 
   These scores get the same validation-tuned thresholds and the same bootstrap.
 - `predictions.jsonl` uses the shared `{"response_id", "predicted_labels"}` format, so `scripts/metrics_report.py` can read it without changes.
+
+### Same-input zero-shot control and final test results
+
+The same-input zero-shot control uses `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` at the pinned revision, the same sentence-level input construction, and the NLI-derived two-output head before QA fine-tuning. Its thresholds were selected on validation and reused unchanged for the test run. The fine-tuned model also reused its validation-selected thresholds. The held-out test was evaluated once after these choices were fixed; no test results were used for tuning.
+
+| Model | Conflict F1 | Baseless F1 | Macro F1 | Mean AP |
+|---|---:|---:|---:|---:|
+| Same-input zero-shot | 0.0399 | 0.3881 | 0.2140 | 0.1722 |
+| Fine-tuned NLI (seed 42) | 0.1389 | 0.7138 | 0.4264 | 0.4296 |
+
+These are the reported final metrics, transcribed without recomputing aggregates from the rounded per-label values. See [the final results summary](../results/final/README.md) and [the final evaluation notebook](../colab/final_evaluation.ipynb) for the recorded comparison and reproduction workflow.
+
+The existing Colab artifacts are stored under `/content/drive/MyDrive/coms4705_ragtruth/runs/qa_nli_warm_seed42`. The checkpoint and validation threshold files remain in Drive; do not add checkpoints, generated datasets, or prediction caches to Git.
 
 ### Full-run validation results
 
