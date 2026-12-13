@@ -1,78 +1,36 @@
-"""Generate milestone metrics, figures, and error cases for RAGTruth QA.
+"""Generate RAGTruth QA metrics from saved predictions.
 
-Run from repository root, after validation NLI inference:
-    python scripts/milestone_report.py
+Omit --split to regenerate the original validation milestone and figures.
+Pass --split val or --split test for the frozen NLI comparison.
 
 Optional response-level baseline prediction files (one JSONL record per QA response):
-    python scripts/milestone_report.py \
+    python scripts/metrics_report.py \
       --model majority=results/majority/val_predictions.jsonl \
       --model length_logistic=results/length_logistic/val_predictions.jsonl
 
 Each external JSONL line: {"response_id":"11868", "predicted_labels":[0,0]}
 (use original response IDs; the source of truth is qa_val.jsonl).
 
-The test set is never read. All reported metrics are validation metrics.
 """
 import argparse
 import csv
 import json
-from collections import Counter, defaultdict
 from pathlib import Path
 
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
+from sklearn.metrics import average_precision_score, roc_auc_score
 
-LABELS = ("evident_conflict", "baseless_info")
-BINS = ("short", "medium", "long")
+from aggregate_nli_baseline import classify_claim
+from nli_data import (
+    DATA_DIR, LABELS, LENGTH_CUTS, MAX_LENGTH, RESPONSE_DIR, SENTENCE_DIR, SENTENCE_PAIRS, SPLIT_SIZES,
+    check_ids, labels_ok, load_predictions, load_qa, load_unique, or_labels, sentence_labels,
+)
+from sentence_length_logistic_baseline import BINS, length_bins
+from tune_nli_thresholds import load_thresholds, response_scores, sentence_decisions, sentence_maxima
+
 METHODS = ("max_score", "support_first")
-
-
-def read_jsonl(path):
-    with path.open(encoding="utf-8") as f:
-        for lineno, line in enumerate(f, 1):
-            if line.strip():
-                try:
-                    yield json.loads(line)
-                except json.JSONDecodeError as e:
-                    raise ValueError(f"Malformed JSON in {path}, line {lineno}") from e
-
-
-def labels_ok(value):
-    return isinstance(value, list) and len(value) == 2 and all(type(v) is int and v in (0, 1) for v in value)
-
-
-def load_unique(path, key):
-    out = {}
-    for r in read_jsonl(path):
-        k = str(r[key])
-        if k in out:
-            raise ValueError(f"Duplicate ID {k} in {path}")
-        out[k] = r
-    return out
-
-
-def classify_claim(probabilities, method, threshold):
-    if not probabilities or any(len(p) != 3 for p in probabilities):
-        raise ValueError("Bad/empty NLI probability list")
-    e = max(p[0] for p in probabilities)
-    c = max(p[2] for p in probabilities)
-    if method == "support_first":
-        if e >= threshold:
-            return [0, 0]
-        if c >= threshold:
-            return [1, 0]
-        return [0, 1]
-    if method == "max_score":
-        if e >= threshold or c >= threshold:
-            return [0, 0] if e >= c else [1, 0]
-        return [0, 1]
-    raise ValueError(method)
-
-
-def or_labels(rows):
-    return [int(any(r[j] for r in rows)) for j in range(2)]
+LR_DIR = Path("results/sentence_length_logistic")
+TABLE_METRICS = ("precision", "recall", "f1", "roc_auc", "average_precision")
 
 
 def scores(truth, pred):
@@ -103,6 +61,8 @@ def scores(truth, pred):
 
 
 def plot_by_length(model, groups, folder):
+    import matplotlib.pyplot as plt
+
     fig, axes = plt.subplots(1, 3, figsize=(14, 4), sharey=True, constrained_layout=True)
     x = np.arange(3)
     for ax, metric in zip(axes, ("precision", "recall", "f1")):
@@ -123,6 +83,8 @@ def plot_by_length(model, groups, folder):
 
 
 def plot_bias(actual, baseline_rates, folder):
+    import matplotlib.pyplot as plt
+
     fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharey=True, constrained_layout=True)
     x = np.arange(3)
     for i, (ax, label) in enumerate(zip(axes, LABELS)):
@@ -149,6 +111,190 @@ def write_csv(path, rows, fields):
         w.writerows(rows)
 
 
+def ranking_metrics(truth, continuous):
+    rankings = {}
+    for j, label in enumerate(LABELS):
+        target, score = truth[:, j], continuous[:, j]
+        rankings[label] = {
+            "roc_auc": float(roc_auc_score(target, score)) if len(np.unique(target)) == 2 else None,
+            "average_precision": float(average_precision_score(target, score)) if target.any() else None,
+        }
+    return rankings
+
+
+def length_breakdown(truth, predictions, lengths):
+    output = {}
+    for k, name in enumerate(BINS):
+        mask = lengths == k
+        group = scores(truth[mask].tolist(), predictions[mask].tolist())
+        n = group["n"]
+        output[name] = {"n": n, "by_label": {}}
+        for label in LABELS:
+            stats = group["by_label"].get(label, {})
+            support, flagged = stats.get("support", 0), stats.get("predicted_positives", 0)
+            output[name]["by_label"][label] = {
+                "ground_truth_positive_rate": support / n if n else None,
+                "predicted_positive_rate": flagged / n if n else None,
+                "recall": stats["recall"] if support else None,
+                "precision": stats["precision"] if flagged else None,
+                "f1": stats["f1"] if support or flagged else None,
+            }
+    return output
+
+
+def evaluate_methods(truth, lengths, methods, continuous):
+    rankings = ranking_metrics(truth, continuous)
+    output = {}
+    for name, (rule, predicted) in methods.items():
+        binary = np.asarray(predicted)
+        overall = scores(truth.tolist(), binary.tolist())
+        for label in LABELS:
+            overall["by_label"][label].update(rankings[label])
+        output[name] = {"rule": rule, "overall": overall, "by_length": length_breakdown(truth, binary, lengths)}
+    return output
+
+
+def write_frozen_report(directory, split, report):
+    (directory / f"{split}_evaluation.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    rows = [
+        {"method": method, "length_bin": name, "n": group["n"], "label": label, **stats}
+        for method, result in report["methods"].items()
+        for name, group in result["by_length"].items()
+        for label, stats in group["by_label"].items()
+    ]
+    write_csv(directory / f"{split}_length_bins.csv", rows, list(rows[0]))
+
+
+def load_lr_comparison(path, split, reference):
+    report = json.loads(path.read_text(encoding="utf-8"))
+    if split not in report["label_rate_by_length_bin"]:
+        return {}
+    groups = report["label_rate_by_length_bin"][split]
+    if report["length_bin_cutoffs_tokens"] != list(LENGTH_CUTS) or any(
+        groups[name]["n"] != group["n"]
+        or any(abs(groups[name][label] - group["by_label"][label]["ground_truth_positive_rate"]) > 0.000051
+               for label in LABELS)
+        for name, group in reference["by_length"].items()
+    ):
+        raise ValueError(f"{path}: LR metrics do not match the {split} QA split and length bins")
+    models = {}
+    for method in ("response_lr", "sentence_lr"):
+        metrics = report["models"][method]
+        if any(metrics["val"][label]["threshold"] != metrics[split][label]["threshold"]
+               for label in LABELS):
+            raise ValueError(f"{path}: {method} thresholds differ from validation")
+        thresholds = ", ".join(f"{metrics['val'][label]['threshold']:.4f}" for label in LABELS)
+        models[method] = (f"{thresholds} (conflict, baseless)", {
+            "macro_f1": metrics[split]["macro_f1"],
+            "by_label": {label: metrics[split][label] for label in LABELS},
+        })
+    return models
+
+
+def write_comparison(path, models, split, n):
+    header = ["Method", "Decision rule", "Macro-F1"]
+    header += [
+        f"{label} {metric}"
+        for label in ("Conflict", "Baseless")
+        for metric in ("P", "R", "F1", "AUROC", "AP")
+    ]
+    lines = [f"# Frozen NLI comparison on QA {'validation' if split == 'val' else 'test'} ({n} responses)", "",
+             "| " + " | ".join(header) + " |", "| " + " | ".join(["---"] * len(header)) + " |"]
+    for method, (rule, metrics) in models.items():
+        values = [metrics["macro_f1"]] if metrics else [None]
+        values += [metrics["by_label"][label][key] if metrics else None for label in LABELS for key in TABLE_METRICS]
+        cells = [method, rule, *(f"{value:.4f}" if value is not None else "—" for value in values)]
+        lines.append("| " + " | ".join(cells) + " |")
+    lines.extend(["", "Tuned rules use thresholds selected on QA validation. Flag-all uses constant ranking scores.",
+                  "Sentence NLI uses heuristic ranking scores. They are uncalibrated and do not reproduce support-first decisions."])
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def frozen_report(args):
+    split = args.split
+    full = load_qa(args.data_dir / f"qa_{split}.jsonl", split)
+    source = load_qa(args.data_dir / f"qa_{split}_sentences.jsonl", split, sentence_level=True)
+    check_ids(source, full, "Sentence QA source")
+    for rid, row in source.items():
+        if any(row[key] != full[rid][key] for key in ("labels", "context", "output")):
+            raise ValueError(f"Sentence/full QA source mismatch for {rid}")
+    configs = {
+        "sentence": load_thresholds(args.nli_dir, "sentence"),
+        "response": load_thresholds(args.response_nli_dir, "response"),
+    }
+    sentence_raw = load_predictions(args.nli_dir / f"{split}_predictions.jsonl", source, sentence_level=True)
+    response_raw = load_predictions(args.response_nli_dir / f"{split}_predictions.jsonl", full)
+    ids = list(full)
+    truth = np.array([full[rid]["labels"] for rid in ids])
+    lengths = length_bins(np.array([full[rid]["response_tokens"] for rid in ids]), LENGTH_CUTS)
+    maxima = {rid: sentence_maxima(sentence_raw[rid]) for rid in ids}
+    sentence_rankings = np.array([[max(c for _, c in maxima[rid]), 1 - min(e for e, _ in maxima[rid])] for rid in ids])
+    response_rankings = np.array([response_scores(response_raw[rid]) for rid in ids])
+
+    t_e = configs["sentence"]["thresholds"]["entailment"]
+    t_c = configs["sentence"]["thresholds"]["contradiction"]
+    selected_claims = {rid: sentence_decisions(maxima[rid], "support_first", t_e, t_c) for rid in ids}
+    selected_sentence = [or_labels(selected_claims[rid]) for rid in ids]
+    sentence_methods = {
+        "Sentence NLI support-first tuned": (f"entailment {t_e:g}, contradiction {t_c:g}", selected_sentence),
+    }
+    for method in METHODS:
+        sentence_methods[f"Sentence NLI {method.replace('_', ' ')} 0.5"] = (
+            "entailment 0.5, contradiction 0.5",
+            [or_labels(sentence_decisions(maxima[rid], method, 0.5, 0.5)) for rid in ids],
+        )
+    conflict, baseless = (configs["response"]["thresholds"][label] for label in LABELS)
+    selected_response = (response_rankings >= [conflict, baseless]).astype(int).tolist()
+    response_methods = {
+        "Response NLI thresholds": (f"conflict {conflict:.6g}, baseless {baseless:.6g}", selected_response),
+        "Response NLI argmax": ("NLI argmax", [response_raw[rid]["predicted_labels"] for rid in ids]),
+    }
+    sentence_metrics = evaluate_methods(truth, lengths, sentence_methods, sentence_rankings)
+    response_metrics = evaluate_methods(truth, lengths, response_methods, response_rankings)
+    constant = np.ones_like(truth)
+    flag_all = evaluate_methods(truth, lengths, {"Flag-all": ("Always positive", constant)}, constant)["Flag-all"]
+
+    comparison = {"Flag-all": (flag_all["rule"], flag_all["overall"])}
+    lr_path = args.lr_metrics or LR_DIR / "metrics.json"
+    lr_models = load_lr_comparison(lr_path, split, flag_all) if args.lr_metrics or lr_path.is_file() else {}
+    if lr_models:
+        comparison.update({"Response length LR": lr_models["response_lr"], "Sentence length LR": lr_models["sentence_lr"]})
+    else:
+        comparison.update({label: ("Saved LR metrics unavailable", None)
+                           for label in ("Response length LR", "Sentence length LR")})
+        print(f"LR comparison rows pending: no saved {split} results in {lr_path}")
+    comparison.update({method: (results["rule"], results["overall"])
+                       for method, results in (sentence_metrics | response_metrics).items()})
+
+    metadata = {"split": split, "n": len(ids), "label_order": LABELS, "length_bin_cutoffs_tokens": LENGTH_CUTS}
+    write_frozen_report(args.nli_dir, split, {
+        **metadata, "n_sentence_pairs": SENTENCE_PAIRS[split], "validation_selection": configs["sentence"],
+        "ranking_scores": {"evident_conflict": "max_s C_s", "baseless_info": "max_s (1 - E_s)"},
+        "ranking_limitation": "Heuristic and uncalibrated. The scores do not reproduce support-first binary decisions.",
+        "methods": {**sentence_metrics, "Flag-all": flag_all},
+    })
+    n_truncated = sum(row["paired_tokens"]["nli_deberta"] > MAX_LENGTH for row in full.values())
+    write_frozen_report(args.response_nli_dir, split, {
+        **metadata, "max_input_length": MAX_LENGTH, "truncated_count": n_truncated,
+        "truncated_fraction": n_truncated / len(ids), "validation_selection": configs["response"],
+        "ranking_scores": {"evident_conflict": "P(contradiction)", "baseless_info": "P(neutral)"},
+        "methods": response_metrics,
+    })
+    table = args.nli_dir / f"{split}_comparison.md"
+    write_comparison(table, comparison, split, len(ids))
+
+    if args.error_examples:
+        from nli_error_examples import write_error_examples
+
+        write_error_examples(
+            args, full, source, sentence_raw, response_raw, maxima, selected_claims,
+            sentence_rankings, response_rankings, selected_sentence,
+            selected_response, lr_path.parent / "test_predictions.jsonl",
+        )
+    print(f"{split}: {len(ids)} responses, {SENTENCE_PAIRS[split]:,} sentence pairs, {n_truncated} truncated full pairs")
+    print(f"Saved comparison to {table}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--source", type=Path, default=Path("data/processed/qa_val_sentences.jsonl"))
@@ -158,9 +304,25 @@ def main():
     ap.add_argument("--model", action="append", default=[], metavar="NAME=FILE", help="Other response-level baseline JSONL")
     ap.add_argument("--threshold", type=float, default=0.5)
     ap.add_argument("--out", type=Path, default=Path("results/milestone"))
+    ap.add_argument("--split", choices=SPLIT_SIZES, help="Generate the frozen NLI comparison for this split")
+    ap.add_argument("--data-dir", type=Path, default=DATA_DIR)
+    ap.add_argument("--nli-dir", type=Path, default=SENTENCE_DIR)
+    ap.add_argument("--response-nli-dir", type=Path, default=RESPONSE_DIR)
+    ap.add_argument("--lr-metrics", type=Path, help="Saved teammate comparison metrics.json")
+    ap.add_argument("--error-examples", action="store_true", help="Include a small qualitative test error review")
+    ap.add_argument("--lr-predictions", type=Path, help="Optional test LR JSONL for short cases, defaults to saved sentence LR")
     args = ap.parse_args()
+    if args.error_examples and args.split != "test":
+        ap.error("--error-examples requires --split test")
+    if args.split:
+        frozen_report(args)
+        return
     if not 0 <= args.threshold <= 1:
         ap.error("Threshold must lie in [0,1]")
+
+    import matplotlib
+    matplotlib.use("Agg")
+
     args.out.mkdir(parents=True, exist_ok=True)
     figs = args.out / "figures"; figs.mkdir(exist_ok=True)
 
@@ -201,7 +363,7 @@ def main():
             for j, c in enumerate(r["claims"]):
                 if c["sentence_idx"] != j or len(c["pair_probabilities"]) != r["n_evidence_sentences"]:
                     raise ValueError(f"Pair alignment mismatch for {rid}:{j}")
-                label = [int(any(sp["consistent_processed_label"] == category for sp in s["response_sentences"][j]["span_overlaps"])) for category in LABELS]
+                label = sentence_labels(s["response_sentences"][j])
                 if label != c["true_sentence_labels"]:
                     raise ValueError(f"Sentence label mismatch for {rid}:{j}")
                 prediction = classify_claim(c["pair_probabilities"], method, args.threshold)

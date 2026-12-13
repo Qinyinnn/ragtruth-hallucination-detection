@@ -1,0 +1,41 @@
+{
+  "selected_on": "val",
+  "validation_responses": 774,
+  "objective": "response_macro_f1",
+  "variant": "sentence",
+  "model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+  "nli_label_order": [
+    "entailment",
+    "neutral",
+    "contradiction"
+  ],
+  "thresholds": {
+    "entailment": 0.1,
+    "contradiction": 0.25
+  },
+  "validation_macro_f1": 0.3232373647157718,
+  "grid_per_threshold": [
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95
+  ],
+  "candidate_0.10_0.25_macro_f1": 0.3232373647157718,
+  "support_first_0.50_0.50_macro_f1": 0.3028223536036036
+}

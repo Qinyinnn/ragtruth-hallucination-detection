@@ -1,0 +1,19 @@
+{
+  "selected_on": "val",
+  "validation_responses": 774,
+  "objective": "response_macro_f1",
+  "variant": "response",
+  "model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+  "nli_label_order": [
+    "entailment",
+    "neutral",
+    "contradiction"
+  ],
+  "thresholds": {
+    "evident_conflict": 0.016266975551843643,
+    "baseless_info": 0.021880270913243294
+  },
+  "validation_macro_f1": 0.286848635235732,
+  "search": "per-label observed validation scores; maximize positive-class F1"
+}

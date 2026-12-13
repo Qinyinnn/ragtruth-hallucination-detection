@@ -1,0 +1,135 @@
+{
+  "split": "validation",
+  "status": "complete",
+  "threshold": 0.5,
+  "expected_responses": 774,
+  "evaluated_responses": 774,
+  "missing_responses": 0,
+  "model_probabilities_order": [
+    "entailment",
+    "neutral",
+    "contradiction"
+  ],
+  "methods": {
+    "max_score": {
+      "sentence_level": {
+        "n": 5407,
+        "by_label": {
+          "evident_conflict": {
+            "support": 77,
+            "predicted_positives": 2271,
+            "tp": 50,
+            "fp": 2221,
+            "fn": 27,
+            "tn": 3109,
+            "precision": 0.022017,
+            "recall": 0.649351,
+            "f1": 0.042589
+          },
+          "baseless_info": {
+            "support": 400,
+            "predicted_positives": 1493,
+            "tp": 236,
+            "fp": 1257,
+            "fn": 164,
+            "tn": 3750,
+            "precision": 0.158071,
+            "recall": 0.59,
+            "f1": 0.24934
+          }
+        },
+        "macro_f1": 0.145964,
+        "exact_match_accuracy": 0.345848
+      },
+      "response_level": {
+        "n": 774,
+        "by_label": {
+          "evident_conflict": {
+            "support": 53,
+            "predicted_positives": 589,
+            "tp": 49,
+            "fp": 540,
+            "fn": 4,
+            "tn": 181,
+            "precision": 0.083192,
+            "recall": 0.924528,
+            "f1": 0.152648
+          },
+          "baseless_info": {
+            "support": 185,
+            "predicted_positives": 583,
+            "tp": 169,
+            "fp": 414,
+            "fn": 16,
+            "tn": 175,
+            "precision": 0.28988,
+            "recall": 0.913514,
+            "f1": 0.440104
+          }
+        },
+        "macro_f1": 0.296376,
+        "exact_match_accuracy": 0.122739
+      }
+    },
+    "support_first": {
+      "sentence_level": {
+        "n": 5407,
+        "by_label": {
+          "evident_conflict": {
+            "support": 77,
+            "predicted_positives": 1667,
+            "tp": 43,
+            "fp": 1624,
+            "fn": 34,
+            "tn": 3706,
+            "precision": 0.025795,
+            "recall": 0.558442,
+            "f1": 0.049312
+          },
+          "baseless_info": {
+            "support": 400,
+            "predicted_positives": 1493,
+            "tp": 236,
+            "fp": 1257,
+            "fn": 164,
+            "tn": 3750,
+            "precision": 0.158071,
+            "recall": 0.59,
+            "f1": 0.24934
+          }
+        },
+        "macro_f1": 0.149326,
+        "exact_match_accuracy": 0.454411
+      },
+      "response_level": {
+        "n": 774,
+        "by_label": {
+          "evident_conflict": {
+            "support": 53,
+            "predicted_positives": 539,
+            "tp": 49,
+            "fp": 490,
+            "fn": 4,
+            "tn": 231,
+            "precision": 0.090909,
+            "recall": 0.924528,
+            "f1": 0.165541
+          },
+          "baseless_info": {
+            "support": 185,
+            "predicted_positives": 583,
+            "tp": 169,
+            "fp": 414,
+            "fn": 16,
+            "tn": 175,
+            "precision": 0.28988,
+            "recall": 0.913514,
+            "f1": 0.440104
+          }
+        },
+        "macro_f1": 0.302822,
+        "exact_match_accuracy": 0.149871
+      }
+    }
+  }
+}

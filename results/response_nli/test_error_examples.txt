@@ -1,0 +1,194 @@
+Response NLI test review | validation-tuned rule | 900 responses
+For sentence conflict false positives, prioritize single OR triggers and low word overlap with the highest-contradiction evidence. Review topical relevance manually.
+Truncation records the input length condition. A truncated error does not establish that clipping caused the error.
+Both models' outputs are shown in each example. E_s, C_s and the cited evidence pairs come from sentence NLI.
+Short-case comparison requires saved test LR predictions.
+
+================================================================================
+LABEL: evident_conflict
+Truncated inputs among errors: FP=131, FN=2.
+--------------------------------------------------------------------------------
+FALSE POSITIVES (showing 3 of 411)
+
+  id=16899  tokens=250  true labels [conflict, baseless]=[0, 0]
+  Sentence NLI flags=[1, 0]  ranking scores=[0.9988, 0.9698]
+  Response NLI flags=[1, 0]  ranking scores=[0.9891, 0.0029]  argmax=contradiction
+  Full pair tokens=568  truncated=True
+  QUESTION: how to properly clean your hair
+  RESPONSE: Based on the provided passages, here are the steps to properly clean your hair: 1. Rinse your hair completely with warm water, then use a wide-tooth comb to remove tangles and smooth the hair (Passage 1, step 6). 2. Select the proper shampoo and conditioner for your hair type, and apply a nickel-sized amount of shampoo into the palm of your hand while in the shower (Passage 2, steps 1-3). Work the ...
+  SOURCE: 6) Rinse the hair completely and, if the hair is longer, use a wide-tooth comb to remove tangles and smooth the hair. 7) Apply a conditioner in the same manner you applied the shampoo. Allow the conditioner to remain on for a few mintues. 8) Rinse the hair with cool water and comb through it again.  ...
+  Sentence OR fired for evident_conflict on 5/9 claims.
+  CLAIM 7: Unable to answer based on given passages.  true=[0, 0]  flags=[1, 0]  E_s=0.0509  C_s=0.9988
+  TOP ENTAILMENT EVIDENCE 2: Allow the conditioner to remain on for a few mintues.
+  TOP CONTRADICTION EVIDENCE 7: Here's how to do it right.
+  Shared words in claim and top contradiction evidence (excluding stop words): 0
+  ORIGINAL SOURCE TAIL: uce tangles. Wrap a towel or pat it gently to soak the water from hair. Avoid rubbing it with a towel to dry it. Wet hair is weak and such frictions can lead to damage, hence handle your hair with proper care to make them beautiful. Use a hair dryer Now use a hair dryer to completely dry your hair.
+
+  id=12183  tokens=190  true labels [conflict, baseless]=[0, 0]
+  Sentence NLI flags=[1, 0]  ranking scores=[0.9974, 0.9747]
+  Response NLI flags=[1, 0]  ranking scores=[0.9843, 0.004]  argmax=contradiction
+  Full pair tokens=681  truncated=True
+  QUESTION: how to get plastic out of clothes dryer
+  RESPONSE: Based on the provided passages, here are some ways to remove plastic from a clothes dryer: 1. Run the dryer on a regular setting for 20 minutes to soften the plastic, then scrape it off with a wooden or plastic spatula or paint scraper. (Passage 1) 2. Heat the plastic with a hair dryer or heat gun to make it easier to peel off. Once heated, use a cloth to peel off the plastic. (Passage 2) 3. Soak  ...
+  SOURCE: Instructions. Run the dryer on a regular setting for 20 minutes to soften the plastic. Scrape the plastic off with a wooden or plastic spatula or paint scraper, taking care not to damage the dryer's interior. Apply 1 to 2 tsp. nail polish remover to a clean cloth, and rub the plastic to dissolve it. ...
+  Sentence OR fired for evident_conflict on 3/8 claims.
+  CLAIM 3: Once heated, use a cloth to peel off the plastic. (Passage 2)  true=[0, 0]  flags=[1, 0]  E_s=0.0956  C_s=0.9907
+  TOP ENTAILMENT EVIDENCE 5: Mix 1 tsp.
+  TOP CONTRADICTION EVIDENCE 21: Use this cloth to scrub the remaining plastic off of the element then wipe the coils with a clean, damp cloth.Remove any remaining nail polish remover residue with a cloth that has been dipped in a solution of warm water and dish soap, then rinse the coils wit ...
+  Shared words in claim and top contradiction evidence (excluding stop words): 3
+  ORIGINAL SOURCE TAIL: rinse the coils with water.se this cloth to scrub the remaining plastic off of the element then wipe the coils with a clean, damp cloth. Remove any remaining nail polish remover residue with a cloth that has been dipped in a solution of warm water and dish soap, then rinse the coils with water.
+
+  id=15903  tokens=244  true labels [conflict, baseless]=[0, 0]
+  Sentence NLI flags=[1, 0]  ranking scores=[0.9988, 0.9482]
+  Response NLI flags=[1, 0]  ranking scores=[0.9784, 0.004]  argmax=contradiction
+  Full pair tokens=579  truncated=True
+  QUESTION: what is a transistor how does it work
+  RESPONSE: Based on the provided passages, here is how a transistor works: 1. A transistor functions as both an amplifier and a switch. 2. The transistor's design allows it to control a larger supply of electricity with a small amount of electricity, much like turning a valve to control a supply of water. 3. The base of the transistor pulls electrons from the emitter, creating a flow of electricity through t ...
+  SOURCE: The design of a transistor allows it to function as an amplifier or a switch. This is accomplished by using a small amount of electricity to control a gate on a much larger supply of electricity, much like turning a valve to control a supply of water.he base pulls these electrons from the emitter be ...
+  Sentence OR fired for evident_conflict on 1/9 claims.
+  CLAIM 8: Unable to answer based on the given passages.  true=[0, 0]  flags=[1, 0]  E_s=0.0518  C_s=0.9988
+  TOP ENTAILMENT EVIDENCE 7: A transistor is a semiconductor device used to amplify and switch electronic signals and electrical power.It is composed of semiconductor material with at least three terminals for connection to an external circuit.ollector current is approximately β (common-e ...
+  TOP CONTRADICTION EVIDENCE 6: A transistor works when the electrons and the holes start moving across the two junctions between the n-type and p-type silicon.
+  Shared words in claim and top contradiction evidence (excluding stop words): 0
+  ORIGINAL SOURCE TAIL: rent is approximately β (common-emitter current gain) times the base current. It is typically greater than 100 for small-signal transistors but can be smaller in transistors designed for high-power applications. Unlike the field-effect transistor (see below), the BJT is a low–input-impedance device.
+--------------------------------------------------------------------------------
+FALSE NEGATIVES (showing 3 of 16)
+
+  id=17102  tokens=117  true labels [conflict, baseless]=[1, 0]
+  Sentence NLI flags=[1, 1]  ranking scores=[0.5348, 0.9919]
+  Response NLI flags=[0, 0]  ranking scores=[0.0076, 0.0111]  argmax=entailment
+  Full pair tokens=561  truncated=True
+  QUESTION: how to get free voip service and phone number
+  RESPONSE: To get a free VoIP service and phone number, you can visit https://www.google.com/voice. Once there, you can sign up for a free account and get a phone number that you can use to call and receive calls over the internet. The phone number will work with any device that has an internet connection, such as a computer, smartphone, or tablet. You can use the phone number to make calls to other phone nu ...
+  SOURCE: 3. Free DID (incoming numbers) from around the world. Now that you have found a free or paid VoIP service, you would like others to be able to phone you from a PSTN or mobile phone. There are a number of companies offering DID or imcoming numbers (VoIP-In) for a flat yearly rate or a monthly fee.. F ...
+  Sentence OR fired for evident_conflict on 1/5 claims.
+  CLAIM 2: The phone number will work with any device that has an internet connection, such as a computer, smartphone, or tablet.  true=[0, 0]  flags=[1, 0]  E_s=0.0081  C_s=0.5348
+  TOP ENTAILMENT EVIDENCE 11: Cloud VoIP Service.
+  TOP CONTRADICTION EVIDENCE 2: There are a number of companies offering DID or imcoming numbers (VoIP-In) for a flat yearly rate or a monthly fee.. Free DID (incoming numbers) from around the world.
+  Shared words in claim and top contradiction evidence (excluding stop words): 1
+  HALLUCINATED SPAN (Evident Conflict): Google Voice account.
+  ORIGINAL SOURCE TAIL: ng announced.e offer toll-free numbers and US local numbers that can be forwarded to any US number (like a cell phone) or used with a SIP device. Once you have a number, you'll also be able to use SIP devices to make outgoing calls to US numbers with your cloud account. NEW: Lower pricing announced.
+
+  id=15201  tokens=153  true labels [conflict, baseless]=[1, 1]
+  Sentence NLI flags=[0, 0]  ranking scores=[0.9642, 0.3619]
+  Response NLI flags=[0, 0]  ranking scores=[0.0036, 0.0021]  argmax=entailment
+  Full pair tokens=539  truncated=True
+  QUESTION: how is a caldera different from a crater
+  RESPONSE: Based on the provided passages, a caldera is different from a crater in the following ways: 1. Formation: Calderas are formed as a result of the collapse of a large cavity created underground when a chamber of magma and lava empties, while craters are caused by impacts from meteorites. 2. Size: Calderas are typically larger than craters, with a diameter of at least 1 kilometer or more, while crate ...
+  SOURCE: Caldera. A large depression made because of volcanic activity is called a caldera. It is the result of a large cavity created underground when a chamber of magma and lava gets emptied. This cavity creates pressure and the over ground rocks collapse to create a large depression.This large depression  ...
+  Sentence OR fired for evident_conflict on 0/5 claims.
+  CLAIM 4: Therefore, based on the given passages, a caldera is different from a crater in terms of its formation, size, and location.  true=[0, 0]  flags=[0, 0]  E_s=0.9868  C_s=0.9642
+  TOP ENTAILMENT EVIDENCE 12: Craters are caused by impacts from meteorites, and can range in size from very small to several hundred km across.According to the US Geological Survey, a caldera is a large (at least one km across), circular depression formed at the top of a volcano when the  ...
+  TOP CONTRADICTION EVIDENCE 15: Crater.
+  Shared words in claim and top contradiction evidence (excluding stop words): 1
+  HALLUCINATED SPAN (Evident Conflict): 3. Location: Calderas are found at the top of volcanoes
+  ORIGINAL SOURCE TAIL: s.rater. A volcanic crater is a bowl like structure at the top of a volcano around the opening that is used for eruption of magma and lava. This is a depression that is the result of sinking in of the rocks because of high pressure. Mostly it has the opening through which lava and ash flows upwards.
+
+  id=14859  tokens=174  true labels [conflict, baseless]=[1, 1]
+  Sentence NLI flags=[1, 0]  ranking scores=[0.99, 0.9959]
+  Response NLI flags=[0, 1]  ranking scores=[0.0146, 0.0694]  argmax=entailment
+  Full pair tokens=491  truncated=False
+  QUESTION: how do i breed a shugabeats in my singing monsters
+  RESPONSE: To breed a Shugabeats in My Singing Monsters, you will need to follow these steps: 1. Obtain the Shugabush Monster from the other island. This can be done by visiting the Shugabush Island and collecting the required items to trade with the other island's resident. 2. Hatch the Shugabush Monster to create an egg. 3. Buy the breeding structure for the Shugabeats on the Shugabush Island. 4. Breed the ...
+  SOURCE: So ask your My Singing Monsters question for iPhone-iPod and get answers from real gamers or answer questions and share your insights and experience with the rest of the gaming community.nswer from: Guest. You need to breed a Maw with a Potbelly... There are other combinations also.. As mentioned by ...
+  Sentence OR fired for evident_conflict on 1/9 claims.
+  CLAIM 2: This can be done by visiting the Shugabush Island and collecting the required items to trade with the other island's resident.  true=[0, 1]  flags=[1, 0]  E_s=0.0041  C_s=0.3357
+  TOP ENTAILMENT EVIDENCE 4: Doing this will turn your Shugabush Monsters into an egg then you will need to hatch them and then buy the breeding structure then breed them using the combination below.o breed the Shugabeats, you need to use the Shugabush and the Furcorn in the Shugabush Isl ...
+  TOP CONTRADICTION EVIDENCE 7: Generation 2 monsters can be created by breeding two Generation 1 monsters or combination of a basic and a Generation 1 monster.
+  Shared words in claim and top contradiction evidence (excluding stop words): 0
+  HALLUCINATED SPAN (Evident Conflict): 2. Hatch the Shugabush Monster to create an egg.
+
+================================================================================
+LABEL: baseless_info
+Truncated inputs among errors: FP=98, FN=18.
+--------------------------------------------------------------------------------
+FALSE POSITIVES (showing 3 of 382)
+
+  id=14691  tokens=267  true labels [conflict, baseless]=[0, 0]
+  Sentence NLI flags=[1, 1]  ranking scores=[0.9982, 0.9884]
+  Response NLI flags=[1, 1]  ranking scores=[0.0268, 0.8955]  argmax=neutral
+  Full pair tokens=703  truncated=True
+  QUESTION: how to get antique effect on wood using normal paint
+  RESPONSE: Based on the provided passages, here are some steps to achieve an antique effect on wood using normal paint: 1. Apply a basecoat of flat or satin paint to the wood surface ( passage 3). Satin paint is easier to work with, but flat paint will give a more aged look. 2. Mix paint that is two shades darker than the basecoat with an equal amount of glaze ( passage 3). Once the basecoat is dry, drizzle  ...
+  SOURCE: Visit: http://www.facebook.com/beachbumlivin for up close pictures!! Layering stain for a cool effect! How to paint furniture then distress it to give your furniture that antique finish. Refinishing and painting furniture tips and techniques and using Stain to create a cool look.This weeks project I ...
+  Sentence OR fired for baseless_info on 3/12 claims.
+  CLAIM 10: Dabbing the paint with a paper towel or cloth can help remove excess paint and achieve a more subtle, aged appearance.  true=[0, 0]  flags=[0, 1]  E_s=0.0116  C_s=0.1241
+  TOP ENTAILMENT EVIDENCE 0: Visit: http://www.facebook.com/beachbumlivin for up close pictures!!
+  TOP CONTRADICTION EVIDENCE 1: Layering stain for a cool effect!
+  Shared words in claim and top contradiction evidence (excluding stop words): 0
+  ORIGINAL SOURCE TAIL: ntage look with paint. You don’t have to wait decades for your wood pieces to acquire a vintage look. Instead, duplicate the age-worn finishes you see in antique stores with decorative painting techniques. You can give your wooden furniture, accessories and cabinetry a vintage patina in little time.
+
+  id=13720  tokens=179  true labels [conflict, baseless]=[0, 0]
+  Sentence NLI flags=[0, 1]  ranking scores=[0.9993, 0.9416]
+  Response NLI flags=[0, 1]  ranking scores=[0.0075, 0.7864]  argmax=neutral
+  Full pair tokens=579  truncated=True
+  QUESTION: how to clean dryer vent
+  RESPONSE: Sure, here's how to clean the dryer vent based on the given passages: To clean the dryer vent, you should follow these steps: 1. Locate the dryer vent cover on the outside of your house and remove it. 2. Use a special lint brush with an extendable handle to clean the inside of the pipe. 3. Remove the vent from the back of the dryer by unscrewing the vent clamp and sliding the vent out of the elbow ...
+  SOURCE: Clean the Outside Portion of the Dryer Vent. Step 1. Locate the dryer vent cover on the outside of your house. Step 2. Remove the cover; the vent duct should slide right out if it isn't fastened or sealed to the home's exterior.Step 3. Using your dryer vent brush, remove the lint from inside the hol ...
+  Sentence OR fired for baseless_info on 1/9 claims.
+  CLAIM 8: It is important to note that cleaning the dryer vent regularly can prevent dangerous house fires caused by clogged vents.  true=[0, 0]  flags=[0, 1]  E_s=0.0584  C_s=0.0102
+  TOP ENTAILMENT EVIDENCE 17: Tweet.
+  TOP CONTRADICTION EVIDENCE 17: Tweet.
+  Shared words in claim and top contradiction evidence (excluding stop words): 0
+  ORIGINAL SOURCE TAIL: to find out more.Please Leave a Comment.We want to hear from you!o clean your dryer vent, remove the outside cover on the vent, and use a special lint brush with an extendable handle to clean the inside of the pipe. Watch this video to find out more. Please Leave a Comment. We want to hear from you!
+
+  id=14816  tokens=82  true labels [conflict, baseless]=[0, 0]
+  Sentence NLI flags=[0, 1]  ranking scores=[0.9202, 0.9047]
+  Response NLI flags=[0, 1]  ranking scores=[0.0076, 0.6996]  argmax=neutral
+  Full pair tokens=513  truncated=True
+  QUESTION: 2006 chevy remove door panel
+  RESPONSE: To remove the rear door panel in a 2006 Chevy HHR, you will need to remove the two screws located inside of the door pull cup and the one in the middle of the inside door handle. You will also need to remove a pin on the outer edge of the door. Once these are removed, you can use a door panel removal tool to pry the door panel off of the HHR rear door.
+  SOURCE: To remove the rear door panel in your Chevy HHR, you will need to remove the two screws located inside of the door pull cup, and there's also one in the middle of the inside d … oor handle.On the outer edge of the door there's also a pin the holds the panel in place, you will need to remove that.The ...
+  Sentence OR fired for baseless_info on 1/3 claims.
+  CLAIM 0: To remove the rear door panel in a 2006 Chevy HHR, you will need to remove the two screws located inside of the door pull cup and the one in the middle of the inside door handle.  true=[0, 0]  flags=[0, 1]  E_s=0.0953  C_s=0.0148
+  TOP ENTAILMENT EVIDENCE 2: Answered.
+  TOP CONTRADICTION EVIDENCE 4: In this video 1A Auto shows you how to remove or replace the interior door panel trim on your vehicle.You need to remove the door panel for a number of different repairs, for example door handles, window regulators, power window motors, door locks and more.Thi ...
+  Shared words in claim and top contradiction evidence (excluding stop words): 5
+  ORIGINAL SOURCE TAIL: outer edge of the door there's also a pin the holds the panel in place, you will need to remove that. Then use a door panel removal tool to pry the door panel off of the HHR rear door. An instructional video has also been enclosed below that shows this entire process and where everything's located.
+--------------------------------------------------------------------------------
+FALSE NEGATIVES (showing 3 of 50)
+
+  id=17104  tokens=215  true labels [conflict, baseless]=[0, 1]
+  Sentence NLI flags=[0, 1]  ranking scores=[0.9417, 0.9827]
+  Response NLI flags=[0, 0]  ranking scores=[0.0121, 0.0206]  argmax=entailment
+  Full pair tokens=659  truncated=True
+  QUESTION: how to get free voip service and phone number
+  RESPONSE: Based on the provided passages, here is the answer to the question: To get a free VoIP service and phone number, you can follow these steps: 1. Visit the YouTube channel of "ricsil2037" as mentioned in passage 2, where a video tutorial is available that shows you how to get a free Virtual Phone Number (VOIP). 2. Look for a reputable company that offers free DID (incoming numbers) from around the w ...
+  SOURCE: 3. Free DID (incoming numbers) from around the world. Now that you have found a free or paid VoIP service, you would like others to be able to phone you from a PSTN or mobile phone. There are a number of companies offering DID or imcoming numbers (VoIP-In) for a flat yearly rate or a monthly fee.. F ...
+  Sentence OR fired for baseless_info on 3/9 claims.
+  CLAIM 8: It is important to research and compare different providers to find the best option for your needs.  true=[0, 1]  flags=[0, 1]  E_s=0.0173  C_s=0.0172
+  TOP ENTAILMENT EVIDENCE 5: Visit my youtube channel at http://www.youtube.com/user/ricsil2037.
+  TOP CONTRADICTION EVIDENCE 2: There are a number of companies offering DID or imcoming numbers (VoIP-In) for a flat yearly rate or a monthly fee.. Free DID (incoming numbers) from around the world.
+  Shared words in claim and top contradiction evidence (excluding stop words): 0
+  HALLUCINATED SPAN (Evident Baseless Info): Please note that the specific steps and options may vary depending on the provider and the location you choose. It is important to research and compare different providers to find the best option for  ...
+  ORIGINAL SOURCE TAIL: ng announced.e offer toll-free numbers and US local numbers that can be forwarded to any US number (like a cell phone) or used with a SIP device. Once you have a number, you'll also be able to use SIP devices to make outgoing calls to US numbers with your cloud account. NEW: Lower pricing announced.
+
+  id=14290  tokens=263  true labels [conflict, baseless]=[0, 1]
+  Sentence NLI flags=[1, 1]  ranking scores=[0.9858, 0.9806]
+  Response NLI flags=[0, 0]  ranking scores=[0.0038, 0.0201]  argmax=entailment
+  Full pair tokens=635  truncated=True
+  QUESTION: how can i check taxes were filed
+  RESPONSE: Sure! Here's my answer based on the given passages: To check if taxes were filed, you can follow these methods: 1. Check online: You can use your mobile phone to check the status of a tax return using the IRS2Go application available on the Apple App Store. You can also check the status online through the IRS website. To do this, you will need your Social Security number, tax filing status, and th ...
+  SOURCE: You can also use your mobile phone to check the status of a tax return. Recently, the IRS released IRS2Go, a smart phone application that allows you to handle taxes online. 1 If you are an Apple user, you can download IRS2Go from the Apple App Store.t takes time for the IRS to process your taxes. Gi ...
+  Sentence OR fired for baseless_info on 2/13 claims.
+  CLAIM 1: Here's my answer based on the given passages:  true=[0, 0]  flags=[0, 1]  E_s=0.0194  C_s=0.0344
+  TOP ENTAILMENT EVIDENCE 4: 1 If you e-filed your taxes, you should be able to get a refund status within 72 hours.
+  TOP CONTRADICTION EVIDENCE 6: Three Methods: Checking the Status of a Federal Tax Return Online Checking the Status of a Federal Tax Return over the Phone Checking the Status of State Tax Return.
+  Shared words in claim and top contradiction evidence (excluding stop words): 0
+  HALLUCINATED SPAN (Evident Baseless Info): at 1-800-829-1954
+  ORIGINAL SOURCE TAIL: IRS acknowledged receipt of your return.f you provide your email address, most tax software will send you an email confirmation when the IRS accepts your tax return. Software programs also typically have an application that allows you to check the status of your return by logging into your account.
+
+  id=15777  tokens=216  true labels [conflict, baseless]=[0, 1]
+  Sentence NLI flags=[1, 1]  ranking scores=[0.9755, 0.9704]
+  Response NLI flags=[0, 0]  ranking scores=[0.0041, 0.0181]  argmax=entailment
+  Full pair tokens=594  truncated=True
+  QUESTION: what are safety pins in a first aid box used for
+  RESPONSE: Based on the provided passages, safety pins in a first aid box are used for the following purposes: 1. Immobilizing an arm by pinning the cuff of a long sleeve shirt to its chest to fashion a makeshift arm sling. 2. Securing a bandana over a wounded and bleeding arm or leg. 3. Helping to keep a severe wound closed in place of stitches in dire circumstances. 4. Removing splinters in the wilderness. ...
+  SOURCE: Trackbacks/Pingbacks. - 1 April 18, 2012 […] Why Safety Pins Should Be in Your Survival Kit 2 […] - October 18, 2012 […] kit. You can pack quite a bit inside the can, including a multi-tool, a trash bag, a fire steel, safety pins, some packages of oatmeal, cotton pads, a handkerchief, and some parac ...
+  Sentence OR fired for baseless_info on 1/15 claims.
+  CLAIM 5: Additionally, the third passage mentions 12 additional uses for safety pins, which include:  true=[0, 0]  flags=[0, 1]  E_s=0.0296  C_s=0.0178
+  TOP ENTAILMENT EVIDENCE 12: Related Posts.
+  TOP CONTRADICTION EVIDENCE 12: Related Posts.
+  Shared words in claim and top contradiction evidence (excluding stop words): 0
+  HALLUCINATED SPAN (Evident Baseless Info): 6. Holding a dressing or bandage in place. 7. Hanging a picture or ornament. 8. Repairing a ripped seam. 9. Closing openings on a backpack or tent. 10. Creating a makeshift fishing hook. 11. Making a  ...
+  ORIGINAL SOURCE TAIL: a Quite simply, the safety pin is an awesome gadget that is both inexpensive, and very versatile. You might only be using safety pins to fasten two pieces of fabric or clothing together, but they can do a whole lot more than that. Here are 12 uses for safety pins that you may never have thought of.

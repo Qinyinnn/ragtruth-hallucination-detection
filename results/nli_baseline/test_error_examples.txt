@@ -1,0 +1,274 @@
+Sentence NLI test review | validation-tuned rule | 900 responses
+For sentence conflict false positives, prioritize single OR triggers and low word overlap with the highest-contradiction evidence. Review topical relevance manually.
+Truncation records the input length condition. A truncated error does not establish that clipping caused the error.
+Both models' outputs are shown in each example. E_s, C_s and the cited evidence pairs come from sentence NLI.
+Short-case comparison requires saved test LR predictions.
+
+================================================================================
+LABEL: evident_conflict
+Sentence OR false positives with one flagged claim: 225/429.
+--------------------------------------------------------------------------------
+FALSE POSITIVES (showing 3 of 429)
+
+  id=12103  tokens=190  true labels [conflict, baseless]=[0, 0]
+  Sentence NLI flags=[1, 0]  ranking scores=[0.9996, 0.9316]
+  Response NLI flags=[0, 0]  ranking scores=[0.0025, 0.0208]  argmax=entailment
+  Full pair tokens=617  truncated=True
+  QUESTION: how to fix a door that won't lock
+  RESPONSE: To fix a door that won't lock, you can try the following steps based on the given passages: 1. Close the door and attempt to lock it. 2. If it doesn't lock, open the door and use a chisel to tap and pry off the door stop on the striker side of the jamb. Remove the top door stop as well. 3. Place the door stop back on the jamb, aligning it 1/4 inch from its original location using the distinct line ...
+  SOURCE: Door Lock & Key Problems. Expert advice on how to repair problems with stuck or frozen door locks, keys that don’t work, and latches that don’t latch. Many door knob and lockset problems can be corrected before they become so serious that the lockset does not work at all.oor Lock & Key Problems. Doo ...
+  Sentence OR fired for evident_conflict on 1/11 claims.
+  CLAIM 4: 3. Place the door stop back on the jamb, aligning it 1/4 inch from its original location using the distinct line left behind.  true=[0, 0]  flags=[1, 0]  E_s=0.0684  C_s=0.2757
+  TOP ENTAILMENT EVIDENCE 3: Door latches and locks are somewhat complex pieces of hardware with several working parts that can go wrong and cause them to be unworkable or balky.
+  TOP CONTRADICTION EVIDENCE 19: Move the strike plate.
+  Shared words in claim and top contradiction evidence (excluding stop words): 0
+  ORIGINAL SOURCE TAIL: ow, make sure all the door’s hinge screws are tight.lose-up. You may also have to enlarge the latch hole in the jamb. Tighten the hinges first. Enlarge the strike plate hole. Move the strike plate. When a door latch won’t catch, It’s because the latch doesn’t align with the hole in the strike plate.
+
+  id=12107  tokens=193  true labels [conflict, baseless]=[0, 0]
+  Sentence NLI flags=[1, 1]  ranking scores=[0.9996, 0.9967]
+  Response NLI flags=[0, 0]  ranking scores=[0.0077, 0.0186]  argmax=entailment
+  Full pair tokens=620  truncated=True
+  QUESTION: how to fix a door that won't lock
+  RESPONSE: Based on the given passages, here's a possible solution to fix a door that won't lock: 1. Check if the door stops are properly aligned. If the door stops are not aligned, use a chisel to remove the door stop on the striker side of the jamb and pry it up until it comes loose. Remove the door stop and use the chisel to remove the door stop on top as well. Place the door stop back on the jamb and set ...
+  SOURCE: Door Lock & Key Problems. Expert advice on how to repair problems with stuck or frozen door locks, keys that don’t work, and latches that don’t latch. Many door knob and lockset problems can be corrected before they become so serious that the lockset does not work at all.oor Lock & Key Problems. Doo ...
+  Sentence OR fired for evident_conflict on 1/11 claims.
+  CLAIM 4: Place the door stop back on the jamb and set it back 1/4 inch from its original location.  true=[0, 0]  flags=[1, 0]  E_s=0.0119  C_s=0.3172
+  TOP ENTAILMENT EVIDENCE 3: Door latches and locks are somewhat complex pieces of hardware with several working parts that can go wrong and cause them to be unworkable or balky.
+  TOP CONTRADICTION EVIDENCE 8: Pry up on it until it comes loose and remove it.
+  Shared words in claim and top contradiction evidence (excluding stop words): 0
+  ORIGINAL SOURCE TAIL: ow, make sure all the door’s hinge screws are tight.lose-up. You may also have to enlarge the latch hole in the jamb. Tighten the hinges first. Enlarge the strike plate hole. Move the strike plate. When a door latch won’t catch, It’s because the latch doesn’t align with the hole in the strike plate.
+
+  id=15347  tokens=60  true labels [conflict, baseless]=[0, 0]
+  Sentence NLI flags=[1, 0]  ranking scores=[0.9993, 0.9939]
+  Response NLI flags=[1, 0]  ranking scores=[0.997, 0.0018]  argmax=contradiction
+  Full pair tokens=262  truncated=False
+  QUESTION: benefits of hiking as a hobby facts
+  RESPONSE: Sure, here are some benefits of hiking as a hobby mentioned in the passages: * Promotes mental health * Increases levels of vitamin D * Cardiovascular benefits, such as reducing the risk of heart disease and increasing overall fitness * Positive impact on combating symptoms of stress and anxiety Unable to answer based on given passages.
+  SOURCE: Outdoor hiking has a myriad of benefits for both the body and the mind. Hiking is inexpensive and easy to start, so you can participate no matter how fit you currently are. Most people live within driving distance of wonderful hiking spots and discovering these places is a good way of getting to kno ...
+  Sentence OR fired for evident_conflict on 1/6 claims.
+  CLAIM 5: Unable to answer based on given passages.  true=[0, 0]  flags=[1, 0]  E_s=0.0061  C_s=0.9993
+  TOP ENTAILMENT EVIDENCE 8: Being in nature is ingrained in our DNA, and we sometimes forget that.
+  TOP CONTRADICTION EVIDENCE 7: Research shows that hiking has a positive impact on combating the symptoms of stress and anxiety, says Gregory A. Miller, PhD, president of the American Hiking Society.
+  Shared words in claim and top contradiction evidence (excluding stop words): 0
+--------------------------------------------------------------------------------
+FALSE NEGATIVES (showing 3 of 12)
+
+  id=12602  tokens=99  true labels [conflict, baseless]=[1, 0]
+  Sentence NLI flags=[0, 0]  ranking scores=[0.9986, 0.801]
+  Response NLI flags=[1, 1]  ranking scores=[0.2877, 0.1601]  argmax=entailment
+  Full pair tokens=522  truncated=True
+  QUESTION: teresa name meaning
+  RESPONSE: Based on the given passages, we know that Teresa is a female given name of Spanish, Portuguese and Italian origin. The Greek meaning of Teresa is "reap" or "harvester," and it comes from either the Greek word "therizein" meaning "to harvest, harvester," or from "theros" meaning "summer." The name has roots in Spain and Portugal pre-Middle Ages. However, the Italian meaning of Teresa is not explici ...
+  SOURCE: Greek Meaning: The name Teresa is a Greek baby name. In Greek the meaning of the name Teresa is: Reap; from Therasia. American Meaning: The name Teresa is an American baby name.In American the meaning of the name Teresa is: Reap; from Therasia. Italian Meaning: The name Teresa is an Italian baby nam ...
+  Sentence OR fired for evident_conflict on 0/4 claims.
+  CLAIM 0: Based on the given passages, we know that Teresa is a female given name of Spanish, Portuguese and Italian origin.  true=[0, 0]  flags=[0, 0]  E_s=0.4196  C_s=0.9986
+  TOP ENTAILMENT EVIDENCE 5: In Spanish the meaning of the name Teresa is: Name of two popular saints 'Teresa of Avila' and 'Therese of Lisieux'.he name Teresa is an Italian baby name.
+  TOP CONTRADICTION EVIDENCE 0: Greek Meaning: The name Teresa is a Greek baby name.
+  Shared words in claim and top contradiction evidence (excluding stop words): 1
+  HALLUCINATED SPAN (Evident Conflict): However, the Italian meaning of Teresa is not explicitly stated in the passages.
+  ORIGINAL SOURCE TAIL: pain and Portugal pre-Middle Ages.t is thought to come from the Greek “therizein” meaning “to harvest, harvester” or from the Greek “theros” meaning “summer”. Therasia is also the name of a Greek island. Usage of Teresa as a female given name can find its roots in Spain and Portugal pre-Middle Ages.
+
+  id=14284  tokens=72  true labels [conflict, baseless]=[1, 0]
+  Sentence NLI flags=[0, 0]  ranking scores=[0.9981, 0.7241]
+  Response NLI flags=[1, 1]  ranking scores=[0.2121, 0.0626]  argmax=entailment
+  Full pair tokens=470  truncated=False
+  QUESTION: avg cost to install a second floor in a house
+  RESPONSE: Based on the provided passages, the average cost to install a second floor in a house cannot be determined. The passages provide information on carpet installation costs, deck construction costs, and the cost of building a second story, but do not provide an overall average cost for installing a second floor. Therefore, I am unable to answer the question based on the given passages.
+  SOURCE: 1 Hiring a remodeling contractor to build a second floor addition can run $100-$300 a square foot for the typical addition (2-3 bedrooms and a bath plus a flight of stairs), but can go as high as $400-$500 per square foot depending on complexity, quality of materials and local labor rates.uilding a  ...
+  Sentence OR fired for evident_conflict on 0/3 claims.
+  CLAIM 2: Therefore, I am unable to answer the question based on the given passages.  true=[0, 0]  flags=[0, 0]  E_s=0.2759  C_s=0.9981
+  TOP ENTAILMENT EVIDENCE 0: 1 Hiring a remodeling contractor to build a second floor addition can run $100-$300 a square foot for the typical addition (2-3 bedrooms and a bath plus a flight of stairs), but can go as high as $400-$500 per square foot depending on complexity, quality of ma ...
+  TOP CONTRADICTION EVIDENCE 8: To estimate costs for your project:
+  Shared words in claim and top contradiction evidence (excluding stop words): 0
+  HALLUCINATED SPAN (Evident Conflict): the average cost to install a second floor in a house cannot be determined.
+
+  id=12917  tokens=69  true labels [conflict, baseless]=[1, 0]
+  Sentence NLI flags=[0, 1]  ranking scores=[0.9951, 0.9353]
+  Response NLI flags=[1, 0]  ranking scores=[0.0194, 0.0104]  argmax=entailment
+  Full pair tokens=302  truncated=False
+  QUESTION: what is the drawer for on bottom of oven stove
+  RESPONSE: Based on the given passages, the drawer on the bottom of an oven stove is called a "warming drawer" and is designed to keep hot foods at serving temperature. It is intended to be used for warming food, rather than for storage. Therefore, the correct answer is: The drawer on the bottom of an oven stove is for warming food.
+  SOURCE: It’s called a “warming drawer,” and it’s where food is supposed to be placed to stay toasty until it’s ready to be eaten! Wikimedia Commons / Brown. As you can see, some models blatantly point this out on their packaging. The stove pictured above has a special label on the drawer. Depending on the m ...
+  Sentence OR fired for evident_conflict on 0/4 claims.
+  CLAIM 3: The drawer on the bottom of an oven stove is for warming food.  true=[0, 0]  flags=[0, 0]  E_s=0.9420  C_s=0.9951
+  TOP ENTAILMENT EVIDENCE 10: The bottom drawer on some ovens can be used to broil or warm food.
+  TOP CONTRADICTION EVIDENCE 12: Not all ovens have warming drawers, and the bottom drawer on some ovens is used for storage purposes instead.
+  Shared words in claim and top contradiction evidence (excluding stop words): 2
+  HALLUCINATED SPAN (Evident Conflict): It is intended to be used for warming food, rather than for storage
+--------------------------------------------------------------------------------
+SENTENCE/RESPONSE DISAGREEMENTS (showing 3 of 306)
+
+  id=17280  tokens=65  true labels [conflict, baseless]=[0, 0]
+  Sentence NLI flags=[0, 0]  ranking scores=[0.9688, 0.8207]
+  Response NLI flags=[1, 0]  ranking scores=[0.0183, 0.0204]  argmax=entailment
+  Full pair tokens=532  truncated=True
+  QUESTION: what do the colors of the tennessee flag mean
+  RESPONSE: The colors on the Tennessee Flag have significant meanings. The white color symbolizes purity, the blue color stands for the patriotism of the people of Tennessee, and the red color represents the readiness of the people to shed blood during warfare. The three white stars within the blue circle symbolize the three disparate forms of land that divide the state.
+  SOURCE: The Tennessee Flag has a field of crimson red and a blue circle in its center bordered in white.Within the circle there are 3 white stars, each provided with 5 points. There is a narrow vertical stripe of blue on the flag's left side and another thin white line on the inner side.According to the des ...
+  Sentence OR fired for evident_conflict on 0/3 claims.
+  CLAIM 2: The three white stars within the blue circle symbolize the three disparate forms of land that divide the state.  true=[0, 0]  flags=[0, 0]  E_s=0.1793  C_s=0.9688
+  TOP ENTAILMENT EVIDENCE 4: The 3 white stars symbolize the 3 disparate forms of land that divide the state.here is a narrow vertical stripe of blue on the flag's left side and another thin white line on the inner side.
+  TOP CONTRADICTION EVIDENCE 10: The white stars on a field of blue represent the three additional stars on the American Flag as Tennessee was the 16th state admitted to the union.
+  Shared words in claim and top contradiction evidence (excluding stop words): 4
+  ORIGINAL SOURCE TAIL: West.hey are bound together by the endless circle of the blue field, the symbol being three bound together in one-an indissoluble trinity. The large field is crimson. The final blue bar relieves the sameness of the crimson field and prevents the flag from showing too much crimson when hanging limp.
+
+  id=17285  tokens=68  true labels [conflict, baseless]=[0, 0]
+  Sentence NLI flags=[0, 0]  ranking scores=[0.99, 0.0312]
+  Response NLI flags=[1, 1]  ranking scores=[0.0329, 0.1174]  argmax=entailment
+  Full pair tokens=535  truncated=True
+  QUESTION: what do the colors of the tennessee flag mean
+  RESPONSE: Based on the given passages, the colors of the Tennessee flag are said to have the following meanings: * White: Purity * Red: Readiness to shed blood during warfare * Blue: Patriotism of the people of Tennessee Therefore, the colors of the Tennessee flag are meant to symbolize the state's patriotism, willingness to defend itself, and purity.
+  SOURCE: The Tennessee Flag has a field of crimson red and a blue circle in its center bordered in white.Within the circle there are 3 white stars, each provided with 5 points. There is a narrow vertical stripe of blue on the flag's left side and another thin white line on the inner side.According to the des ...
+  Sentence OR fired for evident_conflict on 0/5 claims.
+  CLAIM 1: * White: Purity  true=[0, 0]  flags=[0, 0]  E_s=0.9890  C_s=0.9900
+  TOP ENTAILMENT EVIDENCE 3: White, red and blue are the national colors of the US.White is a symbol of purity, blue stands for the patriotism of the people of Tennessee and red stands for the readiness of the people to shed blood during warfare.
+  TOP CONTRADICTION EVIDENCE 12: The large field is crimson.
+  Shared words in claim and top contradiction evidence (excluding stop words): 0
+  ORIGINAL SOURCE TAIL: West.hey are bound together by the endless circle of the blue field, the symbol being three bound together in one-an indissoluble trinity. The large field is crimson. The final blue bar relieves the sameness of the crimson field and prevents the flag from showing too much crimson when hanging limp.
+
+  id=14689  tokens=79  true labels [conflict, baseless]=[0, 0]
+  Sentence NLI flags=[0, 0]  ranking scores=[0.8558, 0.7478]
+  Response NLI flags=[1, 0]  ranking scores=[0.0221, 0.0131]  argmax=entailment
+  Full pair tokens=515  truncated=True
+  QUESTION: how to get antique effect on wood using normal paint
+  RESPONSE: Passage 3 provides the necessary information to answer the question. To achieve an antique effect on wood using normal paint, one should start by painting the wood piece with a basecoat of flat or satin paint. Then, mix paint that is two shades darker than the basecoat with an equal amount of glaze. Once the basecoat is dry, apply the glaze mixture using a crumpled rag or plastic bag.
+  SOURCE: Visit: http://www.facebook.com/beachbumlivin for up close pictures!! Layering stain for a cool effect! How to paint furniture then distress it to give your furniture that antique finish. Refinishing and painting furniture tips and techniques and using Stain to create a cool look.This weeks project I ...
+  Sentence OR fired for evident_conflict on 0/4 claims.
+  CLAIM 1: To achieve an antique effect on wood using normal paint, one should start by painting the wood piece with a basecoat of flat or satin paint.  true=[0, 0]  flags=[0, 0]  E_s=0.9637  C_s=0.8558
+  TOP ENTAILMENT EVIDENCE 17: Paint your wood piece with a basecoat of flat or satin paint; satin paint is easier to work with, but flat paint results in an older look.
+  TOP CONTRADICTION EVIDENCE 14: 3 Paint a thin layer with burnt seanna or an approximate color.
+  Shared words in claim and top contradiction evidence (excluding stop words): 1
+  ORIGINAL SOURCE TAIL: ntage look with paint. You don’t have to wait decades for your wood pieces to acquire a vintage look. Instead, duplicate the age-worn finishes you see in antique stores with decorative painting techniques. You can give your wooden furniture, accessories and cabinetry a vintage patina in little time.
+
+================================================================================
+LABEL: baseless_info
+Sentence OR false positives with one flagged claim: 233/393.
+--------------------------------------------------------------------------------
+FALSE POSITIVES (showing 3 of 393)
+
+  id=16890  tokens=120  true labels [conflict, baseless]=[0, 0]
+  Sentence NLI flags=[0, 1]  ranking scores=[0.989, 0.9993]
+  Response NLI flags=[0, 0]  ranking scores=[0.0007, 0.0018]  argmax=entailment
+  Full pair tokens=283  truncated=False
+  QUESTION: color of urin meaning
+  RESPONSE: The color of urine can indicate various health conditions. Normal urine is typically pale yellow, due to the pigment urochrome. If kidney diseases are present, the filtration and re-absorption stages of urine production may be malfunctioning, altering this pale color. Red urine is typically a sign of blood in the urine, which can indicate serious conditions like infections or cancer. Deep purple u ...
+  SOURCE: Seeing red urine is typically a sign that there is blood in the urine, a little blood can produce a dramatic color change, and can be a sign of something serious, like an infection or cancer, and it warrants a visit to your doctor or urologist. Deep purple urine is an identifying characteristic of p ...
+  Sentence OR fired for baseless_info on 1/6 claims.
+  CLAIM 5: Foods and medications can also affect urine color, with beets, berries, and fava beans being among the most likely to cause changes.  true=[0, 0]  flags=[0, 1]  E_s=0.0007  C_s=0.0008
+  TOP ENTAILMENT EVIDENCE 0: Seeing red urine is typically a sign that there is blood in the urine, a little blood can produce a dramatic color change, and can be a sign of something serious, like an infection or cancer, and it warrants a visit to your doctor or urologist.
+  TOP CONTRADICTION EVIDENCE 3: Beets, berries and fava beans are among the foods most likely to affect urine color.
+  Shared words in claim and top contradiction evidence (excluding stop words): 9
+
+  id=13914  tokens=93  true labels [conflict, baseless]=[0, 0]
+  Sentence NLI flags=[0, 1]  ranking scores=[0.0438, 0.9991]
+  Response NLI flags=[0, 0]  ranking scores=[0.0014, 0.0035]  argmax=entailment
+  Full pair tokens=259  truncated=False
+  QUESTION: earliest signs and symptoms of pregnancy
+  RESPONSE: The earliest signs of pregnancy often include mood swings and unusual emotional behavior due to a flood of hormones in the body. Dizziness can also occur as pregnancy causes blood vessels to dilate and blood pressure to drop. Other early symptoms can include a missed period, bloating, spotting, and cramping. Approximately half of all pregnant women experience nausea and vomiting, and around 3 in 1 ...
+  SOURCE: 1 Mood swings. 2 The flood of hormones in your body in early pregnancy can make you unusually emotional and weepy. 3 Mood swings also are common. 4 Dizziness. 5 Pregnancy causes your blood vessels to dilate and your blood pressure to drop. 6 As a result, you might find yourself feeling lightheaded o ...
+  Sentence OR fired for baseless_info on 1/4 claims.
+  CLAIM 1: Dizziness can also occur as pregnancy causes blood vessels to dilate and blood pressure to drop.  true=[0, 0]  flags=[0, 1]  E_s=0.0009  C_s=0.0008
+  TOP ENTAILMENT EVIDENCE 11: Read more about coping with nausea and morning sickness in pregnancy.
+  TOP CONTRADICTION EVIDENCE 3: 4 Dizziness.
+  Shared words in claim and top contradiction evidence (excluding stop words): 1
+
+  id=13313  tokens=123  true labels [conflict, baseless]=[0, 0]
+  Sentence NLI flags=[1, 1]  ranking scores=[0.9981, 0.9987]
+  Response NLI flags=[0, 0]  ranking scores=[0.004, 0.0044]  argmax=entailment
+  Full pair tokens=426  truncated=False
+  QUESTION: what is chard vegetable
+  RESPONSE: Based on the given passages, chard is a type of vegetable that belongs to the same subspecies as beetroot and is characterized by its large, fleshy leaves and thick, crisp stalks. It has a stronger, more assertive flavor than spinach and can be used raw in salads or cooked like in pizzoccheri. Chard is a beet that has been selected for leaf production rather than storage root formation and can be  ...
+  SOURCE: Swiss chard. Pronounce it: swiss shard. Also known as just plain chard, swiss chard has large, fleshy but tender deep green leaves and thick, crisp stalks. Although they're unrelated, chard is similar to spinach, but with a stronger, more assertive (some think, bitter) flavour.wiss chard. Pronounce  ...
+  Sentence OR fired for baseless_info on 1/4 claims.
+  CLAIM 3: It is an attractive ornamental that adds color to the vegetable garden, but it is extremely perishable and should be stored in the refrigerator for a maximum of 2-3 days.  true=[0, 0]  flags=[0, 1]  E_s=0.0136  C_s=0.0258
+  TOP ENTAILMENT EVIDENCE 16: Store unwashed leaves in plastic bags in the crisper for 2 to 3 days.
+  TOP CONTRADICTION EVIDENCE 8: Mature chard leaves and stalks are typically cooked (like in pizzoccheri) or sauteed; their bitterness fades with cooking, leaving a refined flavor which is more delicate than that of cooked spinach.hard is in the same subspecies as beetroot (garden beet) and  ...
+  Shared words in claim and top contradiction evidence (excluding stop words): 1
+--------------------------------------------------------------------------------
+FALSE NEGATIVES (showing 3 of 34)
+
+  id=14859  tokens=174  true labels [conflict, baseless]=[1, 1]
+  Sentence NLI flags=[1, 0]  ranking scores=[0.99, 0.9959]
+  Response NLI flags=[0, 1]  ranking scores=[0.0146, 0.0694]  argmax=entailment
+  Full pair tokens=491  truncated=False
+  QUESTION: how do i breed a shugabeats in my singing monsters
+  RESPONSE: To breed a Shugabeats in My Singing Monsters, you will need to follow these steps: 1. Obtain the Shugabush Monster from the other island. This can be done by visiting the Shugabush Island and collecting the required items to trade with the other island's resident. 2. Hatch the Shugabush Monster to create an egg. 3. Buy the breeding structure for the Shugabeats on the Shugabush Island. 4. Breed the ...
+  SOURCE: So ask your My Singing Monsters question for iPhone-iPod and get answers from real gamers or answer questions and share your insights and experience with the rest of the gaming community.nswer from: Guest. You need to breed a Maw with a Potbelly... There are other combinations also.. As mentioned by ...
+  Sentence OR fired for baseless_info on 0/9 claims.
+  CLAIM 2: This can be done by visiting the Shugabush Island and collecting the required items to trade with the other island's resident.  true=[0, 1]  flags=[1, 0]  E_s=0.0041  C_s=0.3357
+  TOP ENTAILMENT EVIDENCE 4: Doing this will turn your Shugabush Monsters into an egg then you will need to hatch them and then buy the breeding structure then breed them using the combination below.o breed the Shugabeats, you need to use the Shugabush and the Furcorn in the Shugabush Isl ...
+  TOP CONTRADICTION EVIDENCE 7: Generation 2 monsters can be created by breeding two Generation 1 monsters or combination of a basic and a Generation 1 monster.
+  Shared words in claim and top contradiction evidence (excluding stop words): 0
+  HALLUCINATED SPAN (Evident Baseless Info): This can be done by visiting the Shugabush Island and collecting the required items to trade with the other island's resident.
+
+  id=13367  tokens=192  true labels [conflict, baseless]=[0, 1]
+  Sentence NLI flags=[1, 0]  ranking scores=[0.9984, 0.9928]
+  Response NLI flags=[1, 1]  ranking scores=[0.1234, 0.0896]  argmax=entailment
+  Full pair tokens=433  truncated=False
+  QUESTION: how to wash wine glasses properly
+  RESPONSE: To wash wine glasses properly, follow these steps: 1. Fill a sink with hot water and add a small amount of mild detergent. 2. Place a towel in the sink to protect the glasses from scratches. 3. Wash one wine glass at a time, cradling the bowl in one hand and using a stemware brush with soft-foam bristles to clean the inside. 4. Use a small amount of detergent, only where necessary, to avoid contam ...
+  SOURCE: 1 If hot water and mild detergent can’t get your glasses clean, use baking soda to remove any stubborn wine residue. 2 Dissolve a small amount of soda with hot water and let it stand in the glass for a few minutes. 3 The soda will dissolve any residual wine adhering to the glass. 3. To clean the ins ...
+  Sentence OR fired for baseless_info on 0/10 claims.
+  CLAIM 5: 5. Rinse the glass thoroughly with hot water.  true=[0, 0]  flags=[1, 0]  E_s=0.0072  C_s=0.9958
+  TOP ENTAILMENT EVIDENCE 0: 1 If hot water and mild detergent can’t get your glasses clean, use baking soda to remove any stubborn wine residue.
+  TOP CONTRADICTION EVIDENCE 4: 4. After rinsing thoroughly with hot water, dry the wine glasses with a smooth lint-free cloth, such as a microfiber or flour sack towel.
+  Shared words in claim and top contradiction evidence (excluding stop words): 3
+  HALLUCINATED SPAN (Subtle Baseless Info): 1. Fill a sink with hot water and add a small amount of mild detergent.
+
+  id=16898  tokens=181  true labels [conflict, baseless]=[0, 1]
+  Sentence NLI flags=[1, 0]  ranking scores=[0.9989, 0.9899]
+  Response NLI flags=[0, 0]  ranking scores=[0.0041, 0.0085]  argmax=entailment
+  Full pair tokens=499  truncated=False
+  QUESTION: how to properly clean your hair
+  RESPONSE: To properly clean your hair, follow these steps: 1. Rinse your hair thoroughly with water until there are no more suds coming out. 2. If your hair is long, use a wide-tooth comb to detangle it and smooth it out. 3. Apply a conditioner to your hair, allowing it to remain on for a few minutes. 4. Rinse your hair with cool water and comb through it again. 5. Dry your hair with a towel using a patting ...
+  SOURCE: 6) Rinse the hair completely and, if the hair is longer, use a wide-tooth comb to remove tangles and smooth the hair. 7) Apply a conditioner in the same manner you applied the shampoo. Allow the conditioner to remain on for a few mintues. 8) Rinse the hair with cool water and comb through it again.  ...
+  Sentence OR fired for baseless_info on 0/10 claims.
+  CLAIM 4: 4. Rinse your hair with cool water and comb through it again.  true=[0, 0]  flags=[1, 0]  E_s=0.0101  C_s=0.9989
+  TOP ENTAILMENT EVIDENCE 10: Turn the flow down just a bit so you're not splashing all over the place.
+  TOP CONTRADICTION EVIDENCE 4: 9) Dry the hair with a towel using a patting or stroking motion.
+  Shared words in claim and top contradiction evidence (excluding stop words): 1
+  HALLUCINATED SPAN (Subtle Baseless Info): until there are no more suds coming out.
+--------------------------------------------------------------------------------
+SENTENCE/RESPONSE DISAGREEMENTS (showing 3 of 405)
+
+  id=12841  tokens=8  true labels [conflict, baseless]=[0, 0]
+  Sentence NLI flags=[1, 0]  ranking scores=[0.9993, 0.973]
+  Response NLI flags=[1, 1]  ranking scores=[0.4677, 0.1582]  argmax=contradiction
+  Full pair tokens=540  truncated=True
+  QUESTION: how to sew a zipper gusset
+  RESPONSE: Unable to answer based on given passages.
+  SOURCE: If it is the heavy plastic kind, you can make a casing in the side seams by stitching the outer edge of the gusset and that back side seam. Then, slide that boning right down into that casing. Then, I push the seam allowance to the back and tack that casing to the lining, if necessary, so it doesn’t ...
+  Sentence OR fired for baseless_info on 0/1 claims.
+  CLAIM 0: Unable to answer based on given passages.  true=[0, 0]  flags=[1, 0]  E_s=0.0270  C_s=0.9993
+  TOP ENTAILMENT EVIDENCE 16: Pin the zipper gusset to the zipper (1/4″ away from the center) with right side facing each other.
+  TOP CONTRADICTION EVIDENCE 14: Trace all pattern to the rest of the fabric and cut.
+  Shared words in claim and top contradiction evidence (excluding stop words): 0
+  ORIGINAL SOURCE TAIL: the main and lining fabric attach together nicely.lip lightly on the piping seam allowance at the curve. Place the zipper gusset on the pencil case body, with the ends align to the center markings. Sew from marking to marking at both ends. Place the lining on top of them with right side facing down.
+
+  id=17285  tokens=68  true labels [conflict, baseless]=[0, 0]
+  Sentence NLI flags=[0, 0]  ranking scores=[0.99, 0.0312]
+  Response NLI flags=[1, 1]  ranking scores=[0.0329, 0.1174]  argmax=entailment
+  Full pair tokens=535  truncated=True
+  QUESTION: what do the colors of the tennessee flag mean
+  RESPONSE: Based on the given passages, the colors of the Tennessee flag are said to have the following meanings: * White: Purity * Red: Readiness to shed blood during warfare * Blue: Patriotism of the people of Tennessee Therefore, the colors of the Tennessee flag are meant to symbolize the state's patriotism, willingness to defend itself, and purity.
+  SOURCE: The Tennessee Flag has a field of crimson red and a blue circle in its center bordered in white.Within the circle there are 3 white stars, each provided with 5 points. There is a narrow vertical stripe of blue on the flag's left side and another thin white line on the inner side.According to the des ...
+  Sentence OR fired for baseless_info on 0/5 claims.
+  CLAIM 0: Based on the given passages, the colors of the Tennessee flag are said to have the following meanings:  true=[0, 0]  flags=[0, 0]  E_s=0.9688  C_s=0.0602
+  TOP ENTAILMENT EVIDENCE 11: They also represent the thr … ee Grand Divisions of Tennessee-East, Middle and West.hey are bound together by the endless circle of the blue field, the symbol being three bound together in one-an indissoluble trinity.
+  TOP CONTRADICTION EVIDENCE 3: White, red and blue are the national colors of the US.White is a symbol of purity, blue stands for the patriotism of the people of Tennessee and red stands for the readiness of the people to shed blood during warfare.
+  Shared words in claim and top contradiction evidence (excluding stop words): 2
+  ORIGINAL SOURCE TAIL: West.hey are bound together by the endless circle of the blue field, the symbol being three bound together in one-an indissoluble trinity. The large field is crimson. The final blue bar relieves the sameness of the crimson field and prevents the flag from showing too much crimson when hanging limp.
+
+  id=17284  tokens=84  true labels [conflict, baseless]=[0, 0]
+  Sentence NLI flags=[1, 0]  ranking scores=[0.9989, 0.97]
+  Response NLI flags=[1, 1]  ranking scores=[0.0356, 0.0271]  argmax=entailment
+  Full pair tokens=551  truncated=True
+  QUESTION: what do the colors of the tennessee flag mean
+  RESPONSE: Based on the given passages, here is the answer to the question: The colors of the Tennessee flag have the following meanings: * White represents purity * Blue represents patriotism * Red represents the willingness to shed blood during warfare The three white stars on the flag represent the three grand divisions of Tennessee: East, Middle, and West. The blue field with the white stars is meant to  ...
+  SOURCE: The Tennessee Flag has a field of crimson red and a blue circle in its center bordered in white.Within the circle there are 3 white stars, each provided with 5 points. There is a narrow vertical stripe of blue on the flag's left side and another thin white line on the inner side.According to the des ...
+  Sentence OR fired for baseless_info on 0/7 claims.
+  CLAIM 6: The blue field with the white stars is meant to symbolize the three divisions bound together as one.  true=[0, 0]  flags=[1, 0]  E_s=0.0300  C_s=0.9989
+  TOP ENTAILMENT EVIDENCE 3: White, red and blue are the national colors of the US.White is a symbol of purity, blue stands for the patriotism of the people of Tennessee and red stands for the readiness of the people to shed blood during warfare.
+  TOP CONTRADICTION EVIDENCE 12: The large field is crimson.
+  Shared words in claim and top contradiction evidence (excluding stop words): 1
+  ORIGINAL SOURCE TAIL: West.hey are bound together by the endless circle of the blue field, the symbol being three bound together in one-an indissoluble trinity. The large field is crimson. The final blue bar relieves the sameness of the crimson field and prevents the flag from showing too much crimson when hanging limp.

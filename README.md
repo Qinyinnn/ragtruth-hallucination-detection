@@ -51,14 +51,38 @@ These scripts fit on `data/processed/qa_train.jsonl` **only** and export one pre
 
 Each JSONL line uses `{"response_id": "11868", "predicted_labels": [0, 0]}`. The label order is `[evident_conflict, baseless_info]`. The validation and test labels are never used to fit these baselines.
 
-### Run the frozen NLI baseline
+### Evaluate both frozen NLI baselines
+
+Run from the repository root after preprocessing. For fresh inference, install `requirements-eval.txt` in the active Python environment. The inference commands support CUDA, MPS, and CPU on macOS and Linux. With `--device auto` they prefer CUDA, then MPS, then CPU. Rerunning a command resumes from its split-specific prediction file. Existing validation JSONLs can also be supplied directly and are checked by response ID.
 
 ```bash
-python scripts/evaluate_nli_baseline.py
-python scripts/aggregate_nli_baseline.py
+# Generate any missing validation predictions (774 responses per variant)
+python scripts/evaluate_nli_baseline.py --split val --device auto
+python scripts/evaluate_response_nli_baseline.py --split val --device auto
+
+# Select thresholds and generate the validation report from saved probabilities
+python scripts/tune_nli_thresholds.py
+python scripts/metrics_report.py --split val
 ```
 
-The NLI inference and aggregation scripts produce `results/nli_baseline/val_predictions.jsonl`. If a teammate has already run inference, the complete prediction file can instead be placed at that path locally. **Generated prediction JSONL files are not tracked in Git**; pulling the repository alone will not download them.
+Both inference scripts use `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` at revision `6f5cf0a2b59cabb106aca4c287eed12e357e90eb`. The input order is premise then hypothesis, and the checkpoint output order is entailment, neutral, contradiction. Sentence NLI uses each evidence sentence as the premise and each response sentence as the hypothesis, without truncation. Full-response NLI uses the original context and response and applies longest-first truncation at 512 tokens. The full-response report counts truncated pairs.
+
+Sentence NLI jointly selects support-first entailment and contradiction cutoffs on the existing 0.05–0.95 grid in 0.05 steps, using validation response-level macro-F1. Predictions use a class-wise OR across claims. The report keeps the original support-first and max-score rules at 0.5 as references. Full-response NLI independently selects the contradiction and neutral cutoffs that maximize validation F1 for conflict and baseless information. It also reports the original argmax rule, which maps entailment to `[0,0]`, contradiction to `[1,0]`, and neutral to `[0,1]`.
+
+Once the validation configurations are saved, run both held-out inference commands. The test set has 900 responses and 83,236 evidence–claim pairs.
+
+```bash
+python scripts/evaluate_nli_baseline.py --split test --device auto
+python scripts/evaluate_response_nli_baseline.py --split test --device auto
+python scripts/metrics_report.py --split test
+python scripts/metrics_report.py --split test --error-examples
+```
+
+The last command also writes the metrics, so it can replace the preceding report command. It selects small test reviews with false positives, false negatives, sentence OR triggers, model disagreements, and errors on truncated inputs. Each case shows observed decisions and excerpts for manual review. The reports accept the teammate's saved `results/sentence_length_logistic/metrics.json` automatically, or a different copy via `--lr-metrics PATH`. They use saved test LR predictions alongside that file for short-case comparisons. Use `--lr-predictions PATH` to select a different response-ID-keyed LR prediction file.
+
+Each variant writes to its existing directory, `results/nli_baseline/` or `results/response_nli/`. The files are `{val,test}_predictions.jsonl`, `validation_thresholds.json`, `{val,test}_evaluation.json`, `{val,test}_length_bins.csv`, and optionally `test_error_examples.txt`. Look in `results/nli_baseline/` for `{val,test}_comparison.md`. The report requires complete split coverage and applies the saved validation thresholds at full precision.
+
+Metrics use the same `response_tokens` bins as the length baselines (short ≤108, medium 109–171, long >171). AUROC and average precision use the continuous scores `P(contradiction)` and `P(neutral)` for full-response NLI. For sentence NLI, let `E_s` and `C_s` be the maximum entailment and contradiction probabilities for claim `s` across evidence sentences. The ranking scores are `max_s C_s` and `max_s (1 - E_s)`. These sentence-level scores are heuristic and uncalibrated. They do not reproduce support-first binary predictions, which check entailment before contradiction for each claim and OR the resulting flags. Undefined length-bin metrics are blank in CSV and null in JSON. Generated prediction JSONLs and the large milestone error CSV are gitignored.
 
 ### Generate milestone metrics and figures
 

@@ -11,7 +11,8 @@ import argparse
 import json
 from pathlib import Path
 
-LABELS = ("evident_conflict", "baseless_info")
+from nli_data import LABELS, NLI_TO_FLAGS, or_labels, sentence_labels
+
 # The inference script saved probabilities in this order (per model.config.id2label).
 ENTAILMENT, NEUTRAL, CONTRADICTION = 0, 1, 2
 
@@ -26,7 +27,17 @@ def read_jsonl(path):
                     raise ValueError(f"Bad JSON on {path}:{line_no}; is the file still being written?") from exc
 
 
+def max_pair_scores(probabilities):
+    if not probabilities or any(len(p) != 3 for p in probabilities):
+        raise ValueError("Expected nonempty entailment/neutral/contradiction triplets")
+    return max(p[ENTAILMENT] for p in probabilities), max(p[CONTRADICTION] for p in probabilities)
+
+
 def classify_claim(probabilities, method, threshold):
+    return classify_scores(*max_pair_scores(probabilities), method, threshold, threshold)
+
+
+def classify_scores(max_e, max_c, method, t_entailment, t_contradiction):
     """Return (conflict, baseless) for ONE response sentence.
 
     A max-score rule selects the strongest entailment/contradiction score
@@ -34,31 +45,21 @@ def classify_claim(probabilities, method, threshold):
     Support-first prioritizes strong entailment, then strong contradiction.
     These are heuristics, not probability-calibrated multi-label classifiers.
     """
-    if not probabilities:
-        raise ValueError("No evidence–claim pairs for a response sentence")
-    if any(len(p) != 3 for p in probabilities):
-        raise ValueError("Expected entailment/neutral/contradiction triplets")
-    max_e = max(p[ENTAILMENT] for p in probabilities)
-    max_c = max(p[CONTRADICTION] for p in probabilities)
     if method == "max_score":
-        if max_e >= threshold or max_c >= threshold:
+        if max_e >= t_entailment or max_c >= t_contradiction:
             decision = "entailment" if max_e >= max_c else "contradiction"
         else:
             decision = "neutral"
     elif method == "support_first":
-        if max_e >= threshold:
+        if max_e >= t_entailment:
             decision = "entailment"
-        elif max_c >= threshold:
+        elif max_c >= t_contradiction:
             decision = "contradiction"
         else:
             decision = "neutral"
     else:
         raise ValueError(f"Unknown aggregation rule: {method}")
-    return {"entailment": [0, 0], "contradiction": [1, 0], "neutral": [0, 1]}[decision]
-
-
-def or_labels(labels):
-    return [int(any(row[k] for row in labels)) for k in range(2)]
+    return NLI_TO_FLAGS[decision].copy()
 
 
 def evaluate(y_true, y_pred):
@@ -118,7 +119,7 @@ def main():
             if len(claim["pair_probabilities"]) != row["n_evidence_sentences"]:
                 raise ValueError(f"Pair count mismatch for ID {rid}, sentence {i}")
             src_sentence = source[rid]["response_sentences"][i]
-            derived = [int(any(s.get("consistent_processed_label") == label for s in src_sentence["span_overlaps"])) for label in LABELS]
+            derived = sentence_labels(src_sentence)
             if claim["true_sentence_labels"] != derived:
                 raise ValueError(f"Sentence label mismatch for ID {rid}, sentence {i}")
         if or_labels([c["true_sentence_labels"] for c in row["claims"]]) != row["true_response_labels"]:

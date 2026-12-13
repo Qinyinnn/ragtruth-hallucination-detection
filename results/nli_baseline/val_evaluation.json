@@ -1,0 +1,449 @@
+{
+  "split": "val",
+  "n": 774,
+  "label_order": [
+    "evident_conflict",
+    "baseless_info"
+  ],
+  "length_bin_cutoffs_tokens": [
+    108,
+    171
+  ],
+  "n_sentence_pairs": 78125,
+  "validation_selection": {
+    "selected_on": "val",
+    "validation_responses": 774,
+    "objective": "response_macro_f1",
+    "variant": "sentence",
+    "model": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+    "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+    "nli_label_order": [
+      "entailment",
+      "neutral",
+      "contradiction"
+    ],
+    "thresholds": {
+      "entailment": 0.1,
+      "contradiction": 0.25
+    },
+    "validation_macro_f1": 0.3232373647157718,
+    "grid_per_threshold": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "candidate_0.10_0.25_macro_f1": 0.3232373647157718,
+    "support_first_0.50_0.50_macro_f1": 0.3028223536036036
+  },
+  "ranking_scores": {
+    "evident_conflict": "max_s C_s",
+    "baseless_info": "max_s (1 - E_s)"
+  },
+  "ranking_limitation": "Heuristic and uncalibrated. The scores do not reproduce support-first binary decisions.",
+  "methods": {
+    "Sentence NLI support-first tuned": {
+      "rule": "entailment 0.1, contradiction 0.25",
+      "overall": {
+        "n": 774,
+        "by_label": {
+          "evident_conflict": {
+            "precision": 0.09932279909706546,
+            "recall": 0.8301886792452831,
+            "f1": 0.1774193548387097,
+            "support": 53,
+            "predicted_positives": 443,
+            "tp": 44,
+            "fp": 399,
+            "fn": 9,
+            "tn": 322,
+            "roc_auc": 0.630086619736739,
+            "average_precision": 0.10322188908300199
+          },
+          "baseless_info": {
+            "precision": 0.3356643356643357,
+            "recall": 0.7783783783783784,
+            "f1": 0.46905537459283386,
+            "support": 185,
+            "predicted_positives": 429,
+            "tp": 144,
+            "fp": 285,
+            "fn": 41,
+            "tn": 304,
+            "roc_auc": 0.6411187078419676,
+            "average_precision": 0.3302082419109754
+          }
+        },
+        "macro_f1": 0.3232373647157718,
+        "weighted_f1": 0.40411121893330204,
+        "micro_f1": 0.3387387387387387,
+        "exact_match_accuracy": 0.26098191214470284
+      },
+      "by_length": {
+        "short": {
+          "n": 242,
+          "by_label": {
+            "evident_conflict": {
+              "ground_truth_positive_rate": 0.028925619834710745,
+              "predicted_positive_rate": 0.36363636363636365,
+              "recall": 0.8571428571428571,
+              "precision": 0.06818181818181818,
+              "f1": 0.12631578947368421
+            },
+            "baseless_info": {
+              "ground_truth_positive_rate": 0.11983471074380166,
+              "predicted_positive_rate": 0.3884297520661157,
+              "recall": 0.6206896551724138,
+              "precision": 0.19148936170212766,
+              "f1": 0.2926829268292683
+            }
+          }
+        },
+        "medium": {
+          "n": 289,
+          "by_label": {
+            "evident_conflict": {
+              "ground_truth_positive_rate": 0.05190311418685121,
+              "predicted_positive_rate": 0.5501730103806228,
+              "recall": 0.8666666666666667,
+              "precision": 0.08176100628930817,
+              "f1": 0.14942528735632185
+            },
+            "baseless_info": {
+              "ground_truth_positive_rate": 0.1903114186851211,
+              "predicted_positive_rate": 0.5813148788927336,
+              "recall": 0.7636363636363637,
+              "precision": 0.25,
+              "f1": 0.37668161434977576
+            }
+          }
+        },
+        "long": {
+          "n": 243,
+          "by_label": {
+            "evident_conflict": {
+              "ground_truth_positive_rate": 0.12757201646090535,
+              "predicted_positive_rate": 0.8065843621399177,
+              "recall": 0.8064516129032258,
+              "precision": 0.12755102040816327,
+              "f1": 0.22026431718061673
+            },
+            "baseless_info": {
+              "ground_truth_positive_rate": 0.4156378600823045,
+              "predicted_positive_rate": 0.6872427983539094,
+              "recall": 0.8316831683168316,
+              "precision": 0.5029940119760479,
+              "f1": 0.6268656716417911
+            }
+          }
+        }
+      }
+    },
+    "Sentence NLI max score 0.5": {
+      "rule": "entailment 0.5, contradiction 0.5",
+      "overall": {
+        "n": 774,
+        "by_label": {
+          "evident_conflict": {
+            "precision": 0.0831918505942275,
+            "recall": 0.9245283018867925,
+            "f1": 0.1526479750778816,
+            "support": 53,
+            "predicted_positives": 589,
+            "tp": 49,
+            "fp": 540,
+            "fn": 4,
+            "tn": 181,
+            "roc_auc": 0.630086619736739,
+            "average_precision": 0.10322188908300199
+          },
+          "baseless_info": {
+            "precision": 0.28987993138936535,
+            "recall": 0.9135135135135135,
+            "f1": 0.4401041666666667,
+            "support": 185,
+            "predicted_positives": 583,
+            "tp": 169,
+            "fp": 414,
+            "fn": 16,
+            "tn": 175,
+            "roc_auc": 0.6411187078419676,
+            "average_precision": 0.3302082419109754
+          }
+        },
+        "macro_f1": 0.29637607087227413,
+        "weighted_f1": 0.37609081307756753,
+        "micro_f1": 0.30921985815602837,
+        "exact_match_accuracy": 0.1227390180878553
+      },
+      "by_length": {
+        "short": {
+          "n": 242,
+          "by_label": {
+            "evident_conflict": {
+              "ground_truth_positive_rate": 0.028925619834710745,
+              "predicted_positive_rate": 0.5950413223140496,
+              "recall": 0.8571428571428571,
+              "precision": 0.041666666666666664,
+              "f1": 0.07947019867549669
+            },
+            "baseless_info": {
+              "ground_truth_positive_rate": 0.11983471074380166,
+              "predicted_positive_rate": 0.5578512396694215,
+              "recall": 0.7931034482758621,
+              "precision": 0.17037037037037037,
+              "f1": 0.2804878048780488
+            }
+          }
+        },
+        "medium": {
+          "n": 289,
+          "by_label": {
+            "evident_conflict": {
+              "ground_truth_positive_rate": 0.05190311418685121,
+              "predicted_positive_rate": 0.7647058823529411,
+              "recall": 1.0,
+              "precision": 0.06787330316742081,
+              "f1": 0.1271186440677966
+            },
+            "baseless_info": {
+              "ground_truth_positive_rate": 0.1903114186851211,
+              "predicted_positive_rate": 0.7993079584775087,
+              "recall": 0.9090909090909091,
+              "precision": 0.21645021645021645,
+              "f1": 0.34965034965034963
+            }
+          }
+        },
+        "long": {
+          "n": 243,
+          "by_label": {
+            "evident_conflict": {
+              "ground_truth_positive_rate": 0.12757201646090535,
+              "predicted_positive_rate": 0.9218106995884774,
+              "recall": 0.9032258064516129,
+              "precision": 0.125,
+              "f1": 0.2196078431372549
+            },
+            "baseless_info": {
+              "ground_truth_positive_rate": 0.4156378600823045,
+              "predicted_positive_rate": 0.8930041152263375,
+              "recall": 0.9504950495049505,
+              "precision": 0.4423963133640553,
+              "f1": 0.6037735849056604
+            }
+          }
+        }
+      }
+    },
+    "Sentence NLI support first 0.5": {
+      "rule": "entailment 0.5, contradiction 0.5",
+      "overall": {
+        "n": 774,
+        "by_label": {
+          "evident_conflict": {
+            "precision": 0.09090909090909091,
+            "recall": 0.9245283018867925,
+            "f1": 0.16554054054054054,
+            "support": 53,
+            "predicted_positives": 539,
+            "tp": 49,
+            "fp": 490,
+            "fn": 4,
+            "tn": 231,
+            "roc_auc": 0.630086619736739,
+            "average_precision": 0.10322188908300199
+          },
+          "baseless_info": {
+            "precision": 0.28987993138936535,
+            "recall": 0.9135135135135135,
+            "f1": 0.4401041666666667,
+            "support": 185,
+            "predicted_positives": 583,
+            "tp": 169,
+            "fp": 414,
+            "fn": 16,
+            "tn": 175,
+            "roc_auc": 0.6411187078419676,
+            "average_precision": 0.3302082419109754
+          }
+        },
+        "macro_f1": 0.3028223536036036,
+        "weighted_f1": 0.3789618465629495,
+        "micro_f1": 0.3205882352941177,
+        "exact_match_accuracy": 0.14987080103359174
+      },
+      "by_length": {
+        "short": {
+          "n": 242,
+          "by_label": {
+            "evident_conflict": {
+              "ground_truth_positive_rate": 0.028925619834710745,
+              "predicted_positive_rate": 0.5206611570247934,
+              "recall": 0.8571428571428571,
+              "precision": 0.047619047619047616,
+              "f1": 0.09022556390977443
+            },
+            "baseless_info": {
+              "ground_truth_positive_rate": 0.11983471074380166,
+              "predicted_positive_rate": 0.5578512396694215,
+              "recall": 0.7931034482758621,
+              "precision": 0.17037037037037037,
+              "f1": 0.2804878048780488
+            }
+          }
+        },
+        "medium": {
+          "n": 289,
+          "by_label": {
+            "evident_conflict": {
+              "ground_truth_positive_rate": 0.05190311418685121,
+              "predicted_positive_rate": 0.6816608996539792,
+              "recall": 1.0,
+              "precision": 0.07614213197969544,
+              "f1": 0.14150943396226415
+            },
+            "baseless_info": {
+              "ground_truth_positive_rate": 0.1903114186851211,
+              "predicted_positive_rate": 0.7993079584775087,
+              "recall": 0.9090909090909091,
+              "precision": 0.21645021645021645,
+              "f1": 0.34965034965034963
+            }
+          }
+        },
+        "long": {
+          "n": 243,
+          "by_label": {
+            "evident_conflict": {
+              "ground_truth_positive_rate": 0.12757201646090535,
+              "predicted_positive_rate": 0.8888888888888888,
+              "recall": 0.9032258064516129,
+              "precision": 0.12962962962962962,
+              "f1": 0.22672064777327935
+            },
+            "baseless_info": {
+              "ground_truth_positive_rate": 0.4156378600823045,
+              "predicted_positive_rate": 0.8930041152263375,
+              "recall": 0.9504950495049505,
+              "precision": 0.4423963133640553,
+              "f1": 0.6037735849056604
+            }
+          }
+        }
+      }
+    },
+    "Flag-all": {
+      "rule": "Always positive",
+      "overall": {
+        "n": 774,
+        "by_label": {
+          "evident_conflict": {
+            "precision": 0.06847545219638243,
+            "recall": 1.0,
+            "f1": 0.12817412333736397,
+            "support": 53,
+            "predicted_positives": 774,
+            "tp": 53,
+            "fp": 721,
+            "fn": 0,
+            "tn": 0,
+            "roc_auc": 0.5,
+            "average_precision": 0.06847545219638243
+          },
+          "baseless_info": {
+            "precision": 0.23901808785529716,
+            "recall": 1.0,
+            "f1": 0.3858185610010427,
+            "support": 185,
+            "predicted_positives": 774,
+            "tp": 185,
+            "fp": 589,
+            "fn": 0,
+            "tn": 0,
+            "roc_auc": 0.5,
+            "average_precision": 0.23901808785529716
+          }
+        },
+        "macro_f1": 0.25699634216920336,
+        "weighted_f1": 0.328443959336442,
+        "micro_f1": 0.26651735722284436,
+        "exact_match_accuracy": 0.01937984496124031
+      },
+      "by_length": {
+        "short": {
+          "n": 242,
+          "by_label": {
+            "evident_conflict": {
+              "ground_truth_positive_rate": 0.028925619834710745,
+              "predicted_positive_rate": 1.0,
+              "recall": 1.0,
+              "precision": 0.028925619834710745,
+              "f1": 0.05622489959839357
+            },
+            "baseless_info": {
+              "ground_truth_positive_rate": 0.11983471074380166,
+              "predicted_positive_rate": 1.0,
+              "recall": 1.0,
+              "precision": 0.11983471074380166,
+              "f1": 0.2140221402214022
+            }
+          }
+        },
+        "medium": {
+          "n": 289,
+          "by_label": {
+            "evident_conflict": {
+              "ground_truth_positive_rate": 0.05190311418685121,
+              "predicted_positive_rate": 1.0,
+              "recall": 1.0,
+              "precision": 0.05190311418685121,
+              "f1": 0.09868421052631579
+            },
+            "baseless_info": {
+              "ground_truth_positive_rate": 0.1903114186851211,
+              "predicted_positive_rate": 1.0,
+              "recall": 1.0,
+              "precision": 0.1903114186851211,
+              "f1": 0.31976744186046513
+            }
+          }
+        },
+        "long": {
+          "n": 243,
+          "by_label": {
+            "evident_conflict": {
+              "ground_truth_positive_rate": 0.12757201646090535,
+              "predicted_positive_rate": 1.0,
+              "recall": 1.0,
+              "precision": 0.12757201646090535,
+              "f1": 0.22627737226277372
+            },
+            "baseless_info": {
+              "ground_truth_positive_rate": 0.4156378600823045,
+              "predicted_positive_rate": 1.0,
+              "recall": 1.0,
+              "precision": 0.4156378600823045,
+              "f1": 0.5872093023255814
+            }
+          }
+        }
+      }
+    }
+  }
+}
