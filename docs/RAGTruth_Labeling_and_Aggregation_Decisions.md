@@ -109,23 +109,25 @@ Report **precision, recall, and F1 per label**, plus macro F1 (and other agreed 
 | Majority-class baseline | Whole response | Original response-level binary labels | No |
 | Length-only logistic regression | Response length | Original response-level binary labels | No |
 | Frozen NLI-DeBERTa | Evidence–claim sentence pairs | Span-derived sentence labels; original response labels for primary evaluation | **Yes:** evidence → claim, provisional NLI mapping, then sentence → response |
-| Fine-tuned DeBERTa models | Per planned training setup | Original response-level binary labels | Not if trained directly for response-level two-label outputs |
+| QA-only sentence-level NLI-DeBERTa (seed 42) | One response sentence with question and full retrieved context | Span-derived sentence labels, OR-aggregated to the response | Yes: max sentence probability per label |
 
 For the **majority-class baseline**, choose constant predictions based on training labels. For **length-only logistic regression**, train one binary classifier per label using response length and the original response-level targets. Neither needs sentence segmentation or span-derived labels.
 
 **Data handling:** Use validation for thresholds, aggregation-method selection, and model selection. Keep test held out until the method is fixed. Do not discard the rare `[1,1]` sentences or alter original labels to fit the frozen NLI output space.
 
-## 5. Current implementation status
+## 5. Implementation and final evaluation status
 
 - [x] Generated QA preprocessing and sentence-level JSONL files.
 - [x] Preserved the original response-level labels, spans, offsets, and sentence-overlap mappings.
 - [x] Audited derived sentence labels and their distribution.
 - [x] Confirmed zero train and validation reconstruction mismatches.
 - [x] Loaded frozen DeBERTa on a Mac with PyTorch MPS and tested real sentence pairs.
-- [ ] Finish full **validation** inference and cache raw pair-level probabilities in `results/nli_baseline/val_predictions.jsonl` (last reported progress: 25/774 responses).
-- [ ] Compare evidence-aggregation rules and select thresholds on validation.
-- [ ] Calculate sentence-level and response-level validation metrics.
-- [ ] Confirm test label-reconstruction consistency, then run held-out test inference and final evaluation after method selection.
+- [x] Complete validation inference, compare evidence-aggregation rules, and select thresholds on validation.
+- [x] Complete sentence-level and response-level validation metrics.
+- [x] Complete QA-only sentence-level fine-tuning and evaluate the same-input zero-shot control.
+- [x] Evaluate both systems once on the held-out test after validation choices were fixed. Final scores are recorded in [results/final/final_comparison.csv](../results/final/final_comparison.csv).
+
+The held-out test is not available for any further model selection or threshold tuning. See [the final evaluation notebook](../colab/final_evaluation.ipynb) for the guarded, Drive-backed evaluation workflow.
 
 ## 6. Relevant files
 

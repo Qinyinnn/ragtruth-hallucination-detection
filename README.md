@@ -1,21 +1,56 @@
-# RAGTruth QA Preprocessing
+# RAGTruth Hallucination Detection
 
-Reproducible data preprocessing for our COMS4705 NLP final project: **Hallucination Detection in Question Answering**.
+COMS4705 NLP final project on detecting hallucinations in retrieval-augmented question answering (RAG QA). This repository contains data preparation, baseline experiments, QA-only sentence-level NLI fine-tuning, evaluation code, and the final held-out test summary.
 
 We use [wandb/RAGTruth-processed](https://huggingface.co/datasets/wandb/RAGTruth-processed) to detect two types of hallucinations in AI-generated responses:
 
 - **Evident conflict:** Information that contradicts the provided evidence.
 - **Baseless information:** Information not supported by the provided evidence.
 
-Our task is **multi-label binary classification**, with labels `[evident_conflict, baseless_info]`. Both labels may be positive for the same response.
+Our research question is whether QA-only sentence-level fine-tuning of an NLI-adapted DeBERTa model improves detection over an untrained, same-input zero-shot control. We use the [RAGTruth-processed QA dataset](https://huggingface.co/datasets/wandb/RAGTruth-processed), with 4,260 training, 774 validation, and 900 held-out test responses. The task is **multi-label binary classification** with labels `[evident_conflict, baseless_info]`; both may be positive for one response. The processed `evident_conflict` label combines Evident Conflict and Subtle Conflict annotations.
 
-## 1. Setup
+## Project methods
+
+- Majority-class and response-length logistic regression baselines.
+- Frozen `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` sentence-pair inference with max-score and support-first aggregation.
+- QA-only sentence-level fine-tuning of the same checkpoint (seed 42), using two sigmoid outputs, span-overlap sentence labels, weighted binary cross-entropy, and max-over-sentences response aggregation. See [docs/finetune_qa_nli.md](docs/finetune_qa_nli.md) for methodology.
+
+## Final held-out test results
+
+The fine-tuned model and same-input zero-shot control were evaluated after model selection and thresholds were frozen on validation. These values are transcribed from the reported final results; they are not recomputed from rounded metrics.
+
+| Model | Conflict F1 | Baseless F1 | Macro F1 | Mean AP |
+| --- | ---: | ---: | ---: | ---: |
+| Same-input zero-shot | 0.0399 | 0.3881 | 0.2140 | 0.1722 |
+| Fine-tuned NLI (seed 42) | 0.1389 | 0.7138 | 0.4264 | 0.4296 |
+
+The test split has already been evaluated. Do not use it to tune thresholds or select checkpoints. The summary is also available in [results/final/](results/final/).
+
+## Reproduce the project
+
+Run from the repository root. Generated datasets and model checkpoints stay outside Git.
+
+```bash
+git clone https://github.com/Qinyinnn/ragtruth-hallucination-detection.git
+cd ragtruth-hallucination-detection
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-eval.txt -r requirements-ft.txt
+
+python scripts/preprocess.py
+python scripts/prepare_sentences.py
+python scripts/prepare_sentences.py --validate-only
+```
+
+For baseline validation workflows, see the commands below. The completed fine-tuning workflow is documented in [colab/ft_qa_nli_runner.ipynb](colab/ft_qa_nli_runner.ipynb). The final evaluation entry point is [colab/final_evaluation.ipynb](colab/final_evaluation.ipynb); its held-out test execution is disabled by default because the final test evaluation is complete. See [results/final/README.md](results/final/README.md) for Google Drive artifacts needed to audit the run.
+
+## 1. Baseline reproduction details
 
 Requires Python 3.11+.
 
 ```bash
-git clone https://github.com/Qinyinnn/ragtruth-qa-preprocessing.git
-cd ragtruth-qa-preprocessing
+git clone https://github.com/Qinyinnn/ragtruth-hallucination-detection.git
+cd ragtruth-hallucination-detection
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -69,7 +104,7 @@ Both inference scripts use `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` at rev
 
 Sentence NLI jointly selects support-first entailment and contradiction cutoffs on the existing 0.05–0.95 grid in 0.05 steps, using validation response-level macro-F1. Predictions use a class-wise OR across claims. The report keeps the original support-first and max-score rules at 0.5 as references. Full-response NLI independently selects the contradiction and neutral cutoffs that maximize validation F1 for conflict and baseless information. It also reports the original argmax rule, which maps entailment to `[0,0]`, contradiction to `[1,0]`, and neutral to `[0,1]`.
 
-Once the validation configurations are saved, run both held-out inference commands. The test set has 900 responses and 83,236 evidence–claim pairs.
+The following commands document the historical frozen-NLI held-out evaluation. The test set has 900 responses and 83,236 evidence–claim pairs. Do not rerun the held-out test for this completed project.
 
 ```bash
 python scripts/evaluate_nli_baseline.py --split test --device auto
@@ -113,7 +148,7 @@ Raw model predictions and generated datasets are excluded from Git. Final metric
 | NLI inference requires combining predictions across evidence sentences | Compared max-score and support-first aggregation on validation data |
 
 For detailed label definitions, aggregation methods, and evaluation
-protocols, see [Evaluation Methodology](docs/evaluation_methodology.md).
+protocols, see [Labeling and Aggregation Decisions](docs/RAGTruth_Labeling_and_Aggregation_Decisions.md) and [QA-only fine-tuning methodology](docs/finetune_qa_nli.md).
 
 ### Dataset Splits
 
@@ -127,7 +162,7 @@ protocols, see [Evaluation Methodology](docs/evaluation_methodology.md).
 - Validation is created from the original training split using `GroupShuffleSplit(seed=42)`.
 - The original Hugging Face test split is preserved unchanged.
 - Related responses are grouped using a hash of `(task_type, query, context)` to prevent source overlap across splits.
-- The processed dataset does not provide the original `source_id`, so near-duplicate sources may remain undetected. Original source IDs should be verified before final evaluation.
+- The processed dataset does not provide the original `source_id`, so near-duplicate sources may remain undetected. This remains a dataset limitation in the completed evaluation.
 
 ## 3. Which Files Should Teammates Use?
 
@@ -138,7 +173,7 @@ All generated files are located in `data/processed/`.
 | Majority-class baseline         | `qa_{train,val,test}.jsonl`           |
 | Length-only Logistic Regression | `qa_{train,val,test}.jsonl`           |
 | Zero-shot NLI-DeBERTa           | `qa_{train,val,test}_sentences.jsonl` |
-| QA-only DeBERTa fine-tuning     | `qa_{train,val,test}.jsonl`           |
+| QA-only DeBERTa fine-tuning     | `qa_{train,val,test}_sentences.jsonl` |
 | All-task fine-tuning            | `all_{train,val,test}.jsonl`          |
 
 **Full-context files** contain original evidence, responses, binary labels, hallucination spans, token counts, and source-group identifiers.
@@ -246,9 +281,9 @@ Compare regenerated reports with these references to confirm reproducibility.
 
 ## 7. Evaluation Methodology, Baselines & Results
 
-All models are evaluated using the **same original QA validation responses and response-level ground truth** with two binary targets: `[evident_conflict, baseless_info]`. Both can be positive for one response. The **test set remains held out**; all results below are preliminary **validation** results, not final test results. Note that the processed `evident_conflict` label includes both original *Evident Conflict* and *Subtle Conflict* annotations (see Section 4).
+This section preserves the validation-stage analysis for the simple baselines and frozen NLI systems. The final held-out comparison is reported in the project overview and Section 8. Validation results below are not test results. All systems use the same response-level targets, `[evident_conflict, baseless_info]`, and both labels can be positive. The processed `evident_conflict` label includes both original *Evident Conflict* and *Subtle Conflict* annotations (see Section 4).
 
-The main positive-class metrics are **precision, recall, and F1** for each hallucination label. We also report macro-F1 (the unweighted mean of the two per-label F1 scores), weighted-F1, micro-F1, and response-level exact-match accuracy. A prediction must match **both** labels to count toward exact-match accuracy. For details of NLI aggregation and evaluation, see [Evaluation Methodology](docs/evaluation_methodology.md).
+The main positive-class metrics are **precision, recall, and F1** for each hallucination label. We also report macro-F1 (the unweighted mean of the two per-label F1 scores), weighted-F1, micro-F1, and response-level exact-match accuracy. A prediction must match **both** labels to count toward exact-match accuracy. For details of NLI aggregation and evaluation, see [Labeling and Aggregation Decisions](docs/RAGTruth_Labeling_and_Aggregation_Decisions.md).
 
 ### 7.1 Majority Class Baseline
 
@@ -322,7 +357,7 @@ The table below was obtained from `results/milestone/metrics_summary.csv` using 
 | Frozen NLI — max-score | 0.1526 | 0.4401 | 0.2964 | 0.3761 | 0.1227 |
 | Frozen NLI — support-first | 0.1655 | 0.4401 | **0.3028** | **0.3790** | 0.1499 |
 
-**Interpretation:** Both frozen NLI aggregations achieve substantially higher positive-class F1 than the simple baselines, but they also produce many false positives. The support-first method improves conflict F1 slightly over max-score (0.1655 versus 0.1526), while baseless F1 is unchanged (0.4401). These results are *not* evidence that NLI fine-tuning improves performance: the NLI models reported here are **frozen**, and the separately fine-tuned models remain future experiments.
+**Interpretation:** Both frozen NLI aggregations achieve substantially higher positive-class F1 than the simple baselines, but they also produce many false positives. The support-first method improves conflict F1 slightly over max-score (0.1655 versus 0.1526), while baseless F1 is unchanged (0.4401). These are validation results for frozen models; the final fine-tuned comparison is reported separately in Section 8.
 
 ### 7.4 Response Length and Positive-label Rate
 
@@ -367,12 +402,12 @@ The high recall (above 0.91 for both labels) paired with low precision indicates
 2. **Answer length carries information:** The true positive rate rises with response length, and a length-only model obtains a baseless-information F1 of 0.2560. However, length by itself is insufficient for detecting individual hallucinations.
 3. **Conflict detection remains difficult:** None of the simple baselines detects positive conflicts; frozen NLI detects many but with very low precision.
 4. **Frozen NLI overpredicts positives:** Both sentence-level aggregation strategies show high recall but many false positives, motivating more appropriate response-level training.
-5. **Planned fair comparison:** Fine-tune both an NLI-adapted DeBERTa-v3-base checkpoint and `microsoft/deberta-v3-base` using the **same QA training split, two-label classification head, and evaluation protocol** to isolate the contribution of prior NLI adaptation.
-6. **Planned cross-task study:** Compare QA-only fine-tuning with training on QA, summarization, and data-to-text examples while evaluating on the same held-out QA data. Analyze token truncation for full-context training separately from the sentence-pair preprocessing described in Section 4.
+5. **Completed fine-tuning comparison:** The QA-only fine-tuned NLI-DeBERTa and same-input zero-shot control were evaluated on the held-out QA test split after validation-based model selection and thresholding. Final metrics appear in Section 8.
+6. **Future work:** Compare QA-only fine-tuning with cross-task training on QA, summarization, and data-to-text examples. Analyze full-context token truncation separately from the sentence-pair preprocessing described in Section 4.
 
 ### 7.7 Reproducibility and Output Files
 
-Run the two simple baselines and shared report as described in [Section 1](#1-setup). The prediction files are **generated locally and ignored by Git**, so the reporting script also requires the frozen NLI predictions at `results/nli_baseline/val_predictions.jsonl` (generated by the NLI scripts or provided by a teammate).
+Run the two simple baselines and shared report as described in [Section 1](#1-baseline-reproduction-details). The prediction files are **generated locally and ignored by Git**, so the reporting script also requires the frozen NLI predictions at `results/nli_baseline/val_predictions.jsonl` (generated by the NLI scripts or provided by a teammate).
 
 The reporting script writes the following artifacts:
 
@@ -386,7 +421,7 @@ The reporting script writes the following artifacts:
 | `results/milestone/figures/nli_max_score_length_metrics.png` | Frozen NLI max-score performance by length |
 | `results/milestone/figures/nli_support_first_length_metrics.png` | Frozen NLI support-first performance by length |
 
-**Repository publishing note:** For GitHub to display the figures embedded above, the `.png` files must be committed alongside this README (subject to the repository's ignore rules). Generated datasets and individual response-level prediction JSONL files should remain untracked. These are preliminary **validation** results; do not describe them as final test results.
+**Repository publishing note:** For GitHub to display the figures embedded above, the `.png` files must be committed alongside this README (subject to the repository's ignore rules). Generated datasets and individual response-level prediction JSONL files should remain untracked. This section contains validation results; the final test results are reported in Section 8.
 
 ## 8. QA-only Sentence-level NLI-DeBERTa Fine-tuning
 
@@ -400,7 +435,7 @@ We fine-tune `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` on QA training data 
 | Model | DeBERTa encoder with a 2-output multi-label head replacing the 3-way NLI head. The head starts from the NLI head by default (`--head-init nli`) or random weights (`--head-init random`). NLI *neutral* is not equivalent to RAGTruth *baseless info*; see the docs. |
 | Training | Weighted binary cross-entropy (`pos_weight = sqrt(neg/pos)`), fp16, learning rate 2e-5, effective batch 16, up to 3 epochs with early stopping, full run on a Colab L4 |
 | Aggregation | Response score = max sentence probability per label (consistent with OR aggregation) |
-| Evaluation | Per-label precision, recall, F1, AUROC and average precision at the response level, with bootstrap 95% CIs. Checkpoint and thresholds are chosen on **validation only**; the test split is used once, at the end. The frozen NLI baseline gets the same validation-tuned thresholds for a fair comparison. |
+| Evaluation | Per-label precision, recall, F1, AUROC and average precision at the response level, with bootstrap 95% CIs. Checkpoint and each system's thresholds are selected on **validation only** and reused unchanged on test; the test split is used once, at the end. |
 
 **Status:**
 
@@ -409,7 +444,7 @@ We fine-tune `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` on QA training data 
 - [x] GPU smoke test on Colab T4 (no NaN losses; gradient checkpointing off for the full run, 8.66 GB peak; see the docs)
 - [x] Full fine-tuning completed; validation evaluation completed.
 
-**Validation results:** Evaluated on 774 QA responses (5,407 response sentences). These are validation results, not held-out test results; the test split remains unused. Detailed methodology is in [docs/finetune_qa_nli.md](docs/finetune_qa_nli.md).
+**Validation results:** Evaluated on 774 QA responses (5,407 response sentences). These are validation results, not held-out test results. Detailed methodology is in [docs/finetune_qa_nli.md](docs/finetune_qa_nli.md).
 
 | Metric | Result |
 | --- | ---: |
@@ -422,7 +457,14 @@ We fine-tune `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` on QA training data 
 | Evident Conflict | 0.2466 | 0.3396 | 0.2857 | 0.7712 | 0.2156 |
 | Baseless Info | 0.7457 | 0.6973 | 0.7207 | 0.8923 | 0.7545 |
 
-These results do not establish improvement over the zero-shot baseline; a fair comparison has not yet been completed.
+### Final held-out test comparison
+
+The same-input zero-shot control and fine-tuned model were evaluated once on the 900-response held-out QA test split, using thresholds selected on validation. The values match the final comparison in the project overview and [results/final/final_comparison.csv](results/final/final_comparison.csv). Do not tune or select models using this split.
+
+| Model | Conflict F1 | Baseless F1 | Macro F1 | Mean AP |
+| --- | ---: | ---: | ---: | ---: |
+| Same-input zero-shot | 0.0399 | 0.3881 | 0.2140 | 0.1722 |
+| Fine-tuned NLI (seed 42) | 0.1389 | 0.7138 | 0.4264 | 0.4296 |
 
 **Files:**
 
