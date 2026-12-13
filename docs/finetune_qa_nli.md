@@ -1,6 +1,6 @@
 # QA-only Sentence-level Fine-tuning of NLI-DeBERTa
 
-Status: implemented; CPU code-path tests and the Colab T4 GPU smoke test passed; **full training not started**.
+Status: full fine-tuning completed on a Google Colab L4; validation evaluation completed. The held-out test split remains unused.
 
 ## 1. Task setup
 
@@ -89,7 +89,7 @@ The warm start is only an **initialisation**. Fine-tuning re-learns both outputs
 - **Exclusive versus independent labels.** NLI classes are mutually exclusive. RAGTruth labels are independent: 26 train sentences are both conflict and baseless.
 - **Conflict also differs.** `evident_conflict` includes Subtle Conflict annotations, which are not necessarily what an NLI model calls contradiction.
 
-## 5. Training configuration (Colab T4, 15 GB)
+## 5. Training configuration (Colab L4)
 
 | Setting | Value |
 |---|---|
@@ -138,6 +138,21 @@ No NaN losses. On 100 validation responses: macro F1 0.395, mean AP 0.330. These
 
   These scores get the same validation-tuned thresholds and the same bootstrap.
 - `predictions.jsonl` uses the shared `{"response_id", "predicted_labels"}` format, so `scripts/metrics_report.py` can read it without changes.
+
+### Full-run validation results
+
+The completed evaluation covers 774 QA responses and 5,407 response sentences. These are validation results, not held-out test results. They do not establish improvement over the zero-shot baseline; a fair comparison has not yet been completed.
+
+| Metric | Result |
+|---|---:|
+| Macro F1 | 0.5032 |
+| Mean Average Precision | 0.4850 |
+| Exact Match Accuracy | 0.7739 |
+
+| Label | Precision | Recall | F1 | AUROC | AP |
+|---|---:|---:|---:|---:|---:|
+| Evident Conflict | 0.2466 | 0.3396 | 0.2857 | 0.7712 | 0.2156 |
+| Baseless Info | 0.7457 | 0.6973 | 0.7207 | 0.8923 | 0.7545 |
 
 ## 7. Files
 

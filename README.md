@@ -374,7 +374,7 @@ We fine-tune `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` on QA training data 
 | Input | Premise `Question: {query}\n\nPassages: {full context}`, hypothesis = one response sentence. About 3.3% of inputs exceed 512 tokens; for these, the least relevant evidence sentences are dropped instead of cutting the end of the context. |
 | Labels | `[evident_conflict, baseless_info]` per sentence, positive if any original hallucination span of that type overlaps it. Response labels are **not** copied to sentences. |
 | Model | DeBERTa encoder with a 2-output multi-label head replacing the 3-way NLI head. The head starts from the NLI head by default (`--head-init nli`) or random weights (`--head-init random`). NLI *neutral* is not equivalent to RAGTruth *baseless info*; see the docs. |
-| Training | Weighted binary cross-entropy (`pos_weight = sqrt(neg/pos)`), fp16, learning rate 2e-5, effective batch 16, up to 3 epochs with early stopping, on a Colab T4 |
+| Training | Weighted binary cross-entropy (`pos_weight = sqrt(neg/pos)`), fp16, learning rate 2e-5, effective batch 16, up to 3 epochs with early stopping, full run on a Colab L4 |
 | Aggregation | Response score = max sentence probability per label (consistent with OR aggregation) |
 | Evaluation | Per-label precision, recall, F1, AUROC and average precision at the response level, with bootstrap 95% CIs. Checkpoint and thresholds are chosen on **validation only**; the test split is used once, at the end. The frozen NLI baseline gets the same validation-tuned thresholds for a fair comparison. |
 
@@ -410,7 +410,7 @@ These results do not establish improvement over the zero-shot baseline; a fair c
 | `scripts/ft_common.py` | Shared code used by the three scripts above |
 | [colab/ft_qa_nli_runner.ipynb](colab/ft_qa_nli_runner.ipynb) | Colab runner: Google Drive storage, smoke test, gated full run |
 
-To run on Colab, upload `qa_train_sentences.jsonl` and `qa_val_sentences.jsonl` to `MyDrive/coms4705_ragtruth/data/processed/`, then open the notebook with a T4 runtime. Full training only runs when `RUN_FULL = True` is set.
+To run on Colab, upload `qa_train_sentences.jsonl` and `qa_val_sentences.jsonl` to `MyDrive/coms4705_ragtruth/data/processed/`, then open the notebook with an L4 runtime. Full training only runs when `RUN_FULL = True` is set.
 
 ## 9. References
 
