@@ -1,6 +1,6 @@
 # QA-only Sentence-level Fine-tuning of NLI-DeBERTa
 
-Status: implemented and smoke-tested locally (CPU code path). GPU smoke test on Colab T4 pending; **full training not started**.
+Status: implemented; CPU code-path tests and the Colab T4 GPU smoke test passed; **full training not started**.
 
 ## 1. Task setup
 
@@ -94,17 +94,29 @@ The warm start is only an **initialisation**. Fine-tuning re-learns both outputs
 | Setting | Value |
 |---|---|
 | Precision | fp16 mixed precision |
-| Gradient checkpointing | On (non-reentrant); the smoke test checks whether it can be turned off |
+| Gradient checkpointing | **Off** for the full run (smoke test: off 12.6 samples/s and 8.66 GB peak reserved, on 8.5 samples/s and 4.87 GB, on the 512 longest inputs); `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` |
 | Batch | 8 per device × 2 accumulation = 16 effective |
 | Length-grouped batches | Yes, with dynamic padding |
 | Learning rate | 2e-5, linear decay, 10% warmup |
 | Weight decay | 0.01 |
 | Epochs | 3 |
 | Seed | 42 |
-| Evaluation / checkpoints | Every 500 steps (about 1,900 steps per epoch) |
+| Evaluation / checkpoints | Every 474 steps on the **full** validation split (1,896 steps per epoch, so 4 evaluations per epoch and the final step is evaluated) |
 | Early stopping | Patience 4 evaluations (about 1 epoch) |
 | Checkpoints kept | `save_total_limit=2`; best model reloaded at the end |
 | Storage | All outputs on Google Drive; `--resume` continues after a disconnect |
+
+### GPU smoke test (Colab T4)
+
+40 optimizer steps on the 512 longest training inputs (fp16, effective batch 16), plus a 10-step probe without gradient checkpointing:
+
+| | Gradient checkpointing on | Off |
+|---|---|---|
+| Throughput (longest inputs) | 8.5 samples/s | 12.6 samples/s |
+| Peak reserved GPU memory | 4.87 GB | 8.66 GB |
+| Upper-bound time per epoch (30,336 sentences) | ~59 min | ~40 min |
+
+No NaN losses. On 100 validation responses: macro F1 0.395, mean AP 0.330. These numbers only check that the pipeline works (tiny, length-biased subset; F1 thresholds tuned on the same 100 responses), so they are not a model comparison.
 
 ## 6. Evaluation and test-set protection
 

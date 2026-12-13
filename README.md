@@ -382,7 +382,7 @@ We fine-tune `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` on QA training data 
 
 - [x] Scripts implemented, and the input/label audit passed for train and val
 - [x] Local CPU code-path tests passed
-- [ ] GPU smoke test on Colab T4
+- [x] GPU smoke test on Colab T4 (no NaN losses; gradient checkpointing off for the full run, 8.66 GB peak; see the docs)
 - [ ] Full training (not started)
 - [ ] Validation, then final test evaluation
 
