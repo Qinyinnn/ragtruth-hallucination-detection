@@ -364,7 +364,7 @@ The reporting script writes the following artifacts:
 
 **Repository publishing note:** For GitHub to display the figures embedded above, the `.png` files must be committed alongside this README (subject to the repository's ignore rules). Generated datasets and individual response-level prediction JSONL files should remain untracked. These are preliminary **validation** results; do not describe them as final test results.
 
-## 8. QA-only Sentence-level NLI-DeBERTa Fine-tuning (in progress)
+## 8. QA-only Sentence-level NLI-DeBERTa Fine-tuning
 
 We fine-tune `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` on QA training data only. The goal is to test whether supervised training on RAGTruth span labels improves on the frozen NLI baseline (Section 7). Full details are in [docs/finetune_qa_nli.md](docs/finetune_qa_nli.md).
 
@@ -383,10 +383,22 @@ We fine-tune `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` on QA training data 
 - [x] Scripts implemented, and the input/label audit passed for train and val
 - [x] Local CPU code-path tests passed
 - [x] GPU smoke test on Colab T4 (no NaN losses; gradient checkpointing off for the full run, 8.66 GB peak; see the docs)
-- [ ] Full training (not started)
-- [ ] Validation, then final test evaluation
+- [x] Full fine-tuning completed; validation evaluation completed.
 
-No fine-tuning results are available yet.
+**Validation results:** Evaluated on 774 QA responses (5,407 response sentences). These are validation results, not held-out test results; the test split remains unused. Detailed methodology is in [docs/finetune_qa_nli.md](docs/finetune_qa_nli.md).
+
+| Metric | Result |
+| --- | ---: |
+| Macro F1 | 0.5032 |
+| Mean Average Precision | 0.4850 |
+| Exact Match Accuracy | 0.7739 |
+
+| Label | Precision | Recall | F1 | AUROC | AP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Evident Conflict | 0.2466 | 0.3396 | 0.2857 | 0.7712 | 0.2156 |
+| Baseless Info | 0.7457 | 0.6973 | 0.7207 | 0.8923 | 0.7545 |
+
+These results do not establish improvement over the zero-shot baseline; a fair comparison has not yet been completed.
 
 **Files:**
 
