@@ -1,0 +1,8 @@
+# QA-only sentence-level fine-tuning (scripts/train_ft_nli.py, scripts/eval_ft_nli.py).
+# Colab: torch, numpy and scikit-learn are preinstalled; only the pins below are installed.
+# Local (macOS, Python 3.11): pip install -r requirements-lock.txt -r requirements-ft.txt torch==2.10.0
+transformers==4.57.6
+tokenizers==0.22.2
+accelerate==1.12.0
+sentencepiece==0.2.3
+scikit-learn>=1.3
