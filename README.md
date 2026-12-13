@@ -364,7 +364,43 @@ The reporting script writes the following artifacts:
 
 **Repository publishing note:** For GitHub to display the figures embedded above, the `.png` files must be committed alongside this README (subject to the repository's ignore rules). Generated datasets and individual response-level prediction JSONL files should remain untracked. These are preliminary **validation** results; do not describe them as final test results.
 
-## 8. References
+## 8. QA-only Sentence-level NLI-DeBERTa Fine-tuning (in progress)
+
+We fine-tune `MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli` on QA training data only. The goal is to test whether supervised training on RAGTruth span labels improves on the frozen NLI baseline (Section 7). Full details are in [docs/finetune_qa_nli.md](docs/finetune_qa_nli.md).
+
+| Component | Approach |
+| --- | --- |
+| Data | `qa_{train,val}_sentences.jsonl`; one training example per **response sentence** |
+| Input | Premise `Question: {query}\n\nPassages: {full context}`, hypothesis = one response sentence. About 3.3% of inputs exceed 512 tokens; for these, the least relevant evidence sentences are dropped instead of cutting the end of the context. |
+| Labels | `[evident_conflict, baseless_info]` per sentence, positive if any original hallucination span of that type overlaps it. Response labels are **not** copied to sentences. |
+| Model | DeBERTa encoder with a 2-output multi-label head replacing the 3-way NLI head. The head starts from the NLI head by default (`--head-init nli`) or random weights (`--head-init random`). NLI *neutral* is not equivalent to RAGTruth *baseless info*; see the docs. |
+| Training | Weighted binary cross-entropy (`pos_weight = sqrt(neg/pos)`), fp16, learning rate 2e-5, effective batch 16, up to 3 epochs with early stopping, on a Colab T4 |
+| Aggregation | Response score = max sentence probability per label (consistent with OR aggregation) |
+| Evaluation | Per-label precision, recall, F1, AUROC and average precision at the response level, with bootstrap 95% CIs. Checkpoint and thresholds are chosen on **validation only**; the test split is used once, at the end. The frozen NLI baseline gets the same validation-tuned thresholds for a fair comparison. |
+
+**Status:**
+
+- [x] Scripts implemented, and the input/label audit passed for train and val
+- [x] Local CPU code-path tests passed
+- [ ] GPU smoke test on Colab T4
+- [ ] Full training (not started)
+- [ ] Validation, then final test evaluation
+
+No fine-tuning results are available yet.
+
+**Files:**
+
+| File | Purpose |
+| --- | --- |
+| `scripts/audit_ft_inputs.py` | Validate inputs and labels, and audit the 512-token overflow handling |
+| `scripts/train_ft_nli.py` | Fine-tuning |
+| `scripts/eval_ft_nli.py` | Validation/test scoring, thresholds and metrics |
+| `scripts/ft_common.py` | Shared code used by the three scripts above |
+| [colab/ft_qa_nli_runner.ipynb](colab/ft_qa_nli_runner.ipynb) | Colab runner: Google Drive storage, smoke test, gated full run |
+
+To run on Colab, upload `qa_train_sentences.jsonl` and `qa_val_sentences.jsonl` to `MyDrive/coms4705_ragtruth/data/processed/`, then open the notebook with a T4 runtime. Full training only runs when `RUN_FULL = True` is set.
+
+## 9. References
 
 - [RAGTruth-processed Dataset](https://huggingface.co/datasets/wandb/RAGTruth-processed)
 - [Original RAGTruth Dataset](https://github.com/ParticleMedia/RAGTruth)
