@@ -1,0 +1,12 @@
+{
+  "description": "Expected inputs for QA-only sentence-level fine-tuning. File hashes are of the locally generated data/processed files used for development; encoding fingerprints come from scripts/audit_ft_inputs.py (tokenizer MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli@6f5cf0a2, max_len 512). If a regenerated file has a different sha256 but the same encoding fingerprint, the model inputs and labels are identical.",
+  "files_sha256": {
+    "qa_train_sentences.jsonl": "c05ad5db491b6fd7410fa06aae3a919628eac2cc9671ba63548fa8d85c203037",
+    "qa_val_sentences.jsonl": "1ca616f7a3b78efccbad1b9717b16848a643a2440e918b2fcbea30e8111fa5a7",
+    "qa_test_sentences.jsonl": "23b9352360018d27efc4d401d4e0c8cf791d9ef7f22c2296cba28119d79520e0"
+  },
+  "encoding_fingerprints_sha256": {
+    "train": "fb4afdd58f1c4b5f49a13290baea093d0c7d4ed367bca0edf4e7fc6161854c56",
+    "val": "d0e643fcc2e74307633a9b69165f11ab861c6c53f2a4c5e3c46e471348ed2f97"
+  }
+}

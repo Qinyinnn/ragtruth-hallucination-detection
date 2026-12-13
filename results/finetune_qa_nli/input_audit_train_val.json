@@ -1,0 +1,237 @@
+{
+  "model_id": "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli",
+  "revision": "6f5cf0a2b59cabb106aca4c287eed12e357e90eb",
+  "max_len": 512,
+  "premise_format": "Question: {query}\\n\\nPassages: {context}",
+  "overflow_strategy": "drop whole evidence sentences, least relevant first: key=(content words shared with hypothesis, shared with question, longer first, later first); kept sentences stay in original order; non-adjacent gaps joined with ' ... '; hypothesis never truncated",
+  "splits": {
+    "train": {
+      "responses": 4260,
+      "sentences": 30336,
+      "sentence_label_counts": {
+        "[0, 0]": 27180,
+        "[0, 1]": 2710,
+        "[1, 0]": 420,
+        "[1, 1]": 26
+      },
+      "or_reconstruction_mismatches": 0,
+      "input_tokens_with_question": {
+        "count": 30336,
+        "mean": 334.1,
+        "median": 331.5,
+        "max": 644,
+        "min": 113
+      },
+      "over_limit_without_question": 615,
+      "over_limit_with_question": 1022,
+      "pct_over_limit_with_question": 3.369,
+      "responses_with_any_overflow": 181,
+      "overflow_positive_sentences": {
+        "evident_conflict": 8,
+        "baseless_info": 89
+      },
+      "overflow_excess_tokens": {
+        "count": 1022,
+        "mean": 30.74,
+        "median": 17.0,
+        "max": 132,
+        "min": 1
+      },
+      "dropped_evidence_sentences_per_input": {
+        "count": 1022,
+        "mean": 2.74,
+        "median": 2.0,
+        "max": 10,
+        "min": 1
+      },
+      "dropped_evidence_tokens_per_input": {
+        "count": 1022,
+        "mean": 50.21,
+        "median": 39.0,
+        "max": 189,
+        "min": 5
+      },
+      "pct_evidence_sentences_kept_in_overflow_inputs": 87.98,
+      "inputs_dropping_any_hypothesis_overlapping_sentence": 144,
+      "final_input_tokens": {
+        "count": 30336,
+        "mean": 332.62,
+        "median": 331.5,
+        "max": 512,
+        "min": 113
+      },
+      "encoding_fingerprint_sha256": "fb4afdd58f1c4b5f49a13290baea093d0c7d4ed367bca0edf4e7fc6161854c56",
+      "examples": [
+        {
+          "response_id": "11892",
+          "sentence_idx": 0,
+          "hypothesis": "Foods rich in potassium include bananas, apricots, prunes, dates, cantaloupe, watermelon, strawberries, salmon, beans, turkey, peas, greens, spinach and tomatoes.",
+          "tokens_before": 520,
+          "tokens_after": 494,
+          "dropped": [
+            "So do dark leafy vegetables.",
+            "Food.",
+            "Green leafy vegetables, such as spinach, legumes, nuts, seeds, and whole grains, are good sources [ 1, 3 ]."
+          ]
+        },
+        {
+          "response_id": "11892",
+          "sentence_idx": 1,
+          "hypothesis": "Foods rich in calcium include milk, cheese, yogurt, dark leafy vegetables such as kale, turnip greens, broccoli, brussel sprouts, cabbage and canned fish like salmon, sardines and mackerel.",
+          "tokens_before": 523,
+          "tokens_after": 501,
+          "dropped": [
+            "Food.",
+            "Magnesium is also added to some breakfast cereals and other fortified foods.",
+            "Magnesium is widely distributed in plant and animal foods and in beverages."
+          ]
+        },
+        {
+          "response_id": "11893",
+          "sentence_idx": 0,
+          "hypothesis": "Foods that are rich in potassium, magnesium, and calcium include bananas, apricots, prunes, dates, cantaloupe, watermelon, strawberries, salmon, beans, turkey, fish, peas, greens, spinach, tomatoes, m",
+          "tokens_before": 580,
+          "tokens_after": 509,
+          "dropped": [
+            "Food.",
+            "So do dark leafy vegetables.",
+            "Magnesium is also added to some breakfast cereals and other fortified foods.",
+            "Magnesium is widely distributed in plant and animal foods and in beverages.",
+            "Foods Containing Potassium.",
+            "Selected food sources of magnesium are listed in Table 2.n general, foods containing dietary fiber provide magnesium.",
+            "If you are consuming three of these items a day, you are probably getting enough potassium.o do dark leafy vegetables."
+          ]
+        },
+        {
+          "response_id": "11894",
+          "sentence_idx": 1,
+          "hypothesis": "These include fruits such as bananas, apricots, prunes, dates, cantaloupe, watermelon, and strawberries, which are all good sources of potassium.",
+          "tokens_before": 515,
+          "tokens_after": 512,
+          "dropped": [
+            "So do dark leafy vegetables."
+          ]
+        },
+        {
+          "response_id": "11894",
+          "sentence_idx": 2,
+          "hypothesis": "Dark leafy vegetables such as kale, turnip greens, broccoli, Brussels sprouts, and cabbage are also rich sources of both potassium and calcium.",
+          "tokens_before": 513,
+          "tokens_after": 497,
+          "dropped": [
+            "Canned fish (with bones), such as salmon, sardines and mackerel are also good choices."
+          ]
+        }
+      ]
+    },
+    "val": {
+      "responses": 774,
+      "sentences": 5407,
+      "sentence_label_counts": {
+        "[0, 0]": 4933,
+        "[0, 1]": 397,
+        "[1, 0]": 74,
+        "[1, 1]": 3
+      },
+      "or_reconstruction_mismatches": 0,
+      "input_tokens_with_question": {
+        "count": 5407,
+        "mean": 326.05,
+        "median": 304,
+        "max": 571,
+        "min": 152
+      },
+      "over_limit_without_question": 56,
+      "over_limit_with_question": 178,
+      "pct_over_limit_with_question": 3.292,
+      "responses_with_any_overflow": 32,
+      "overflow_positive_sentences": {
+        "evident_conflict": 2,
+        "baseless_info": 5
+      },
+      "overflow_excess_tokens": {
+        "count": 178,
+        "mean": 14.2,
+        "median": 9.5,
+        "max": 59,
+        "min": 1
+      },
+      "dropped_evidence_sentences_per_input": {
+        "count": 178,
+        "mean": 1.4,
+        "median": 1.0,
+        "max": 6,
+        "min": 1
+      },
+      "dropped_evidence_tokens_per_input": {
+        "count": 178,
+        "mean": 34.96,
+        "median": 35.0,
+        "max": 120,
+        "min": 13
+      },
+      "pct_evidence_sentences_kept_in_overflow_inputs": 94.82,
+      "inputs_dropping_any_hypothesis_overlapping_sentence": 7,
+      "final_input_tokens": {
+        "count": 5407,
+        "mean": 325.02,
+        "median": 304,
+        "max": 512,
+        "min": 152
+      },
+      "encoding_fingerprint_sha256": "d0e643fcc2e74307633a9b69165f11ab861c6c53f2a4c5e3c46e471348ed2f97",
+      "examples": [
+        {
+          "response_id": "13188",
+          "sentence_idx": 7,
+          "hypothesis": "Make sure to remove the roast from the oven when the instant-read meat thermometer registers between 145 and 150 degrees in the thickest portion of the meat.",
+          "tokens_before": 513,
+          "tokens_after": 490,
+          "dropped": [
+            "In a saucepan over medium-high heat, bring the apple juice to a boil and reduce it by half, about 10 minutes."
+          ]
+        },
+        {
+          "response_id": "13189",
+          "sentence_idx": 0,
+          "hypothesis": "To cook a pork sirloin roast in the oven, preheat the oven to 350 degrees F. Brown the roast on all sides in a skillet with oil and place it in a baking dish.",
+          "tokens_before": 520,
+          "tokens_after": 497,
+          "dropped": [
+            "In a saucepan over medium-high heat, bring the apple juice to a boil and reduce it by half, about 10 minutes."
+          ]
+        },
+        {
+          "response_id": "13189",
+          "sentence_idx": 2,
+          "hypothesis": "Use an instant-read meat thermometer to check the thickest portion of the meat, and remove it from the oven when it reaches between 145 and 150 degrees.",
+          "tokens_before": 514,
+          "tokens_after": 491,
+          "dropped": [
+            "In a saucepan over medium-high heat, bring the apple juice to a boil and reduce it by half, about 10 minutes."
+          ]
+        },
+        {
+          "response_id": "13189",
+          "sentence_idx": 3,
+          "hypothesis": "You can enhance the flavor by rubbing the meat with herbs and spices before browning, and basting it with stock or wine every 15 minutes while in the oven.",
+          "tokens_before": 514,
+          "tokens_after": 499,
+          "dropped": [
+            "Heat the tablespoon of oil in the skillet until it just begins to smoke."
+          ]
+        },
+        {
+          "response_id": "13191",
+          "sentence_idx": 4,
+          "hypothesis": "Season the pork with salt and pepper, and then place it in a roasting pan fitted with a rack or onto a baking sheet, fat side up. (Passage 2)",
+          "tokens_before": 518,
+          "tokens_after": 495,
+          "dropped": [
+            "In a saucepan over medium-high heat, bring the apple juice to a boil and reduce it by half, about 10 minutes."
+          ]
+        }
+      ]
+    }
+  }
+}
